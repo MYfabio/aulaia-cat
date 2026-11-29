@@ -94,6 +94,24 @@ function retallar(dades) {
   return dades;
 }
 
+/**
+ * Topall d enviaments i correus d un sol us. Val igual per al formulari i per al
+ * JSON: l origen d una peticio es pot falsejar fora del navegador.
+ * Retorna el codi d error, o null si l alta pot passar.
+ */
+async function motiuRebuig(request, dades) {
+  const limit = await validarRateLimit(extraerIp(request), dades.contacteEmail);
+  if (!limit.ok) {
+    console.warn("Alta rebutjada pel topall: " + limit.errors.join(", "));
+    return "limit";
+  }
+  if (!validarEmailReal(dades.contacteEmail)) {
+    console.warn("Alta rebutjada: correu temporal");
+    return "email";
+  }
+  return null;
+}
+
 /** Enviament JSON des del formulari d una altra app: responem JSON, no redirecció. */
 async function altaJson(request, origen) {
   const caps = { ...capsCors(origen), "Content-Type": "application/json" };
@@ -122,6 +140,8 @@ async function altaJson(request, origen) {
   }
 
   try {
+    const rebuig = await motiuRebuig(request, dades);
+    if (rebuig) return json({ ok: false, error: rebuig }, rebuig === "limit" ? 429 : 400);
     await crearSolicitud(dades);
   } catch (e) {
     console.error("No s ha pogut desar la sol·licitud:", e.message);
@@ -197,22 +217,10 @@ export async function POST(request) {
     return tornar(request, { error: motiu, ...(dades.app ? { app: dades.app } : {}) }, lang);
   }
 
-  // Rate limiting: verificar IP y email
-  const ip = extraerIp(request);
-  const rateLimit = await validarRateLimit(ip, dades.contacteEmail);
-  if (!rateLimit.ok) {
-    console.warn(`Rate limit exceeded for IP ${ip} or email ${dades.contacteEmail}`);
-    return tornar(request, { error: "limit", app: dades.app }, lang);
-  }
-
-  // Validar email real (no temporales)
-  if (!validarEmailReal(dades.contacteEmail)) {
-    console.warn(`Temporary email detected: ${dades.contacteEmail}`);
-    return tornar(request, { error: "email", app: dades.app }, lang);
-  }
-
   let solicitud;
   try {
+    const rebuig = await motiuRebuig(request, dades);
+    if (rebuig) return tornar(request, { error: rebuig, app: dades.app }, lang);
     solicitud = await crearSolicitud(dades);
   } catch (e) {
     console.error("No s ha pogut desar la sol·licitud:", e.message);
