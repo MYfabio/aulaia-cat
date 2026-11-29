@@ -42,7 +42,7 @@ A partir de aquí hay dos formatos. La **jornada de aula**, con los equipos de u
 
 Los resultados los apunta quien arbitra, y quien arbitra es alumnado: designado para una competición concreta, o con un rol permanente para las ligas de escuela. El resultado que apunta el árbitro es provisional; el docente lo valida. Las incidencias que se pueden registrar son gol, falta, tarjeta amarilla, roja, expulsión y juego limpio. Los goleadores solo se cuentan si el docente lo activa para esa competición; por defecto, no.
 
-Todo el centro ve las competiciones publicadas: clasificación, calendario y resultados. Lo que no ve es ningún dato de nadie más allá del nombre y el grupo.
+Todo el centro ve las competiciones publicadas: clasificación, calendario, resultados y las incidencias anotadas.
 
 ## Lo que se valora no es solo el resultado
 
@@ -50,9 +50,9 @@ Al final de una jornada, el docente tiene una valoración rápida por equipo, co
 
 También hay una encuesta de final de jornada. Las preguntas las escribe el docente, en escala del uno al cinco o de sí o no, y decide si la envía. El alumnado responde desde la vista pública y el docente ve los agregados. No ve quién ha dicho qué.
 
-## Datos mínimos
+## Qué se pide a Classroom
 
-La conexión con Google Classroom pide solo dos permisos de lectura: los cursos y las listas. No pide notas, tareas, mensajes, ficheros ni fotos. El correo de cada alumno no se guarda: la lista se usa en la sesión del docente para preparar los equipos y no se persiste. Lo que queda en KIPUK son nombres y grupos. Nada más.
+La conexión con Google Classroom pide solo dos permisos de lectura: los cursos y las listas. No pide notas, tareas, mensajes, ficheros ni fotos. El correo de cada alumno no se guarda: la lista se usa en la sesión del docente para preparar los equipos y no se persiste. De esta importación quedan los nombres y los grupos. Otras partes de la aplicación guardan más datos, como las pruebas físicas y las adaptaciones.
 
 Se entra con la cuenta de Google del centro, y cada cuenta del dominio recibe al entrar la pertenencia mínima, la de alumno, que no permite crear nada. Los roles de docente, coordinación y administración los asigna el centro desde su propio panel de usuarios.
 

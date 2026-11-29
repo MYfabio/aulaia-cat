@@ -36,7 +36,7 @@ Per a un grup de PFI això té un valor que va més enllà dels números. Trebal
 
 El ritme el marca el docent, no el programa. Cada sessió té un objectiu, s'obre quan el docent ho decideix, es pot pausar per parlar d'una decisió en grup i es tanca quan toca. Mentre juguen, el panell del docent mostra en directe tots els equips i si han fet la feina de la sessió.
 
-L'alumnat hi entra amb un codi d'aula i un pseudònim d'equip, sense posar-hi cap dada personal. A la pantalla de l'aula es pot projectar el marcador, i la competència entre equips fa la resta.
+L'alumnat hi pot entrar amb un codi d'aula i un pseudònim d'equip, sense posar-hi cap dada personal; la llista de classe amb noms és opcional. A la pantalla de l'aula es pot projectar el marcador, i la competència entre equips fa la resta.
 
 ## La nota és del docent
 

@@ -41,7 +41,7 @@ A partir d'aquí hi ha dos formats. La **jornada d'aula**, amb els equips d'un s
 
 Els resultats els apunta qui arbitra, i qui arbitra és alumnat: designat per a una competició concreta, o amb un rol permanent per a les lligues d'escola. El resultat que apunta l'àrbitre és provisional; el docent el valida. Les incidències que es poden registrar són gol, falta, targeta groga, vermella, expulsió i joc net. Els golejadors només es compten si el docent ho activa per a aquella competició; per defecte, no.
 
-Tot el centre veu les competicions publicades: classificació, calendari i resultats. El que no veu és cap dada de ningú més enllà del nom i el grup.
+Tot el centre veu les competicions publicades: classificació, calendari, resultats i les incidències anotades.
 
 ## El que es valora no és només el resultat
 
@@ -49,9 +49,9 @@ Al final d'una jornada, el docent té una valoració ràpida per equip, amb etiq
 
 També hi ha una enquesta de final de jornada. Les preguntes les escriu el docent, en escala de l'u al cinc o de sí o no, i decideix si l'envia. L'alumnat respon des de la vista pública i el docent veu els agregats. No veu qui ha dit què.
 
-## Dades mínimes
+## Què es demana a Classroom
 
-La connexió amb Google Classroom demana només dos permisos de lectura: els cursos i les llistes. No demana notes, tasques, missatges, fitxers ni fotos. El correu de cada alumne no es guarda: la llista es fa servir a la sessió del docent per preparar els equips i no es persisteix. El que queda a KIPUK són noms i grups. Res més.
+La connexió amb Google Classroom demana només dos permisos de lectura: els cursos i les llistes. No demana notes, tasques, missatges, fitxers ni fotos. El correu de cada alumne no es guarda: la llista es fa servir a la sessió del docent per preparar els equips i no es persisteix. D'aquesta importació queden els noms i els grups. Altres parts de l'aplicació desen més dades, com les proves físiques i les adaptacions.
 
 S'hi entra amb el compte de Google del centre, i cada compte del domini rep en entrar la pertinença mínima, la d'alumne, que no permet crear res. Els rols de docent, coordinació i administració els assigna el centre des del seu propi panell d'usuaris.
 

@@ -64,4 +64,4 @@ Tres coses que serveixen tant si feu servir una simulació com si no:
 2. **Poseu distància entre l'acció i la conseqüència.** Si tot es resol al moment, esteu entrenant la impulsivitat que voleu corregir.
 3. **La reflexió no és el tancament, és la part que ensenya.** Si es queda sense temps, s'ha perdut el motiu de l'activitat.
 
-Si voleu veure com ho hem plantejat, [Chef Boss](/apps/chefboss) és una simulació de gestió de restaurant per a cicles d'Hoteleria, Turisme i Administració. Deu sessions, per equips, i l'alumnat hi entra amb un codi d'aula i un pseudònim, sense introduir dades personals.
+Si voleu veure com ho hem plantejat, [Chef Boss](/apps/chefboss) és una simulació de gestió de restaurant per a cicles d'Hoteleria, Turisme i Administració. Deu sessions, per equips, i l'alumnat hi pot entrar amb un codi d'aula i un pseudònim, sense introduir dades personals.

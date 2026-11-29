@@ -65,4 +65,4 @@ Tres cosas que sirven tanto si usáis una simulación como si no:
 2. **Poned distancia entre la acción y la consecuencia.** Si todo se resuelve al momento, estáis entrenando la impulsividad que queréis corregir.
 3. **La reflexión no es el cierre, es la parte que enseña.** Si se queda sin tiempo, se ha perdido el motivo de la actividad.
 
-Si queréis ver cómo lo hemos planteado, [Chef Boss](/es/apps/chefboss) es una simulación de gestión de restaurante para ciclos de Hostelería, Turismo y Administración. Diez sesiones, por equipos, y el alumnado entra con un código de aula y un seudónimo, sin introducir datos personales.
+Si queréis ver cómo lo hemos planteado, [Chef Boss](/es/apps/chefboss) es una simulación de gestión de restaurante para ciclos de Hostelería, Turismo y Administración. Diez sesiones, por equipos, y el alumnado puede entrar con un código de aula y un seudónimo, sin introducir datos personales.

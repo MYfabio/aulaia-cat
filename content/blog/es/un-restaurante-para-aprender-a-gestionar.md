@@ -37,7 +37,7 @@ Para un grupo de PFI esto tiene un valor que va más allá de los números. Trab
 
 El ritmo lo marca el docente, no el programa. Cada sesión tiene un objetivo, se abre cuando el docente lo decide, se puede pausar para hablar de una decisión en grupo y se cierra cuando toca. Mientras juegan, el panel del docente muestra en directo todos los equipos y si han hecho el trabajo de la sesión.
 
-El alumnado entra con un código de aula y un seudónimo de equipo, sin poner ningún dato personal. En la pantalla del aula se puede proyectar el marcador, y la competencia entre equipos hace el resto.
+El alumnado puede entrar con un código de aula y un seudónimo de equipo, sin poner ningún dato personal; la lista de clase con nombres es opcional. En la pantalla del aula se puede proyectar el marcador, y la competencia entre equipos hace el resto.
 
 ## La nota es del docente
 

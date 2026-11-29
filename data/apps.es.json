@@ -56,12 +56,12 @@
     "categoria": "Ortografía y lengua catalana",
     "estatText": "En producción, con plan gratuito",
     "resum": "Dictados en catalán generados con IA y adaptados al nivel, del A1 al C2, con corrección automática que explica cada falta y adaptaciones NEE.",
-    "descripcio": "dictats.cat convierte una de las tareas docentes más costosas, la corrección manual de dictados, en un diagnóstico instantáneo. La plataforma genera dictados nuevos cada semana ajustados a una regla ortográfica concreta (l·l, b/v, diéresis y muchas más) y al curso del alumnado. El alumno escucha el dictado con voz catalana, lo escribe con el teclado o a mano, y en este segundo caso le hace una fotografía: el OCR lo transcribe y la IA lo corrige automáticamente. Cada falta viene explicada, y los dictados siguientes se generan a partir de los errores cometidos. El profesorado dispone de paneles con los errores ortográficos más frecuentes de cada clase y la evolución individual de cada alumno a lo largo del curso.",
-    "seoLlarg": "La ortografía catalana se aprende con práctica constante y corrección inmediata, pero la corrección manual de dictados consume horas de trabajo docente y llega tarde para que el alumno pueda aprender del error. dictats.cat resuelve las dos cosas a la vez. La generación por IA permite trabajar una regla ortográfica exacta con material nuevo y adaptado, en lugar de materiales genéricos repetidos año tras año. El escaneo OCR hace que el dictado pueda seguir siendo manuscrito, algo pedagógicamente relevante en primaria, sin que eso suponga trabajo manual de corrección. Las adaptaciones para necesidades educativas especiales vienen integradas de serie: tipografía OpenDyslexic, alto contraste y fragmentación del texto en frases cortas para facilitar el ritmo de lectura al alumnado con TDAH. El contenido sigue el currículo de Cataluña y cubre los niveles del A1 al C2, lo que lo hace útil tanto para el aula como para la preparación de los certificados oficiales de catalán.",
+    "descripcio": "dictats.cat convierte una de las tareas docentes más costosas, la corrección manual de dictados, en un diagnóstico instantáneo. La plataforma genera dictados nuevos cada semana ajustados a una regla ortográfica concreta (l·l, b/v, diéresis y muchas más) y al curso del alumnado. El alumno escucha el dictado con voz catalana, lo escribe con el teclado y la corrección es automática. Cada falta viene explicada, y los dictados siguientes se generan a partir de los errores cometidos. El profesorado dispone de paneles con los errores ortográficos más frecuentes de cada clase y la evolución individual de cada alumno a lo largo del curso.",
+    "seoLlarg": "La ortografía catalana se aprende con práctica constante y corrección inmediata, pero la corrección manual de dictados consume horas de trabajo docente y llega tarde para que el alumno pueda aprender del error. dictats.cat quiere resolver las dos cosas a la vez. La generación por IA permite trabajar una regla ortográfica exacta con material nuevo y adaptado, en lugar de materiales genéricos repetidos año tras año. Las adaptaciones para necesidades educativas especiales vienen integradas de serie: tipografía OpenDyslexic, alto contraste y fragmentación del texto en frases cortas para facilitar el ritmo de lectura al alumnado con TDAH. El contenido sigue el currículo de Cataluña y cubre los niveles del A1 al C2, lo que lo hace útil tanto para el aula como para la preparación de los certificados oficiales de catalán.",
     "funcionalitats": [
       "Generación de dictados con IA por curso y regla ortográfica concreta",
       "Niveles del A1 al C2 según el currículo de Cataluña",
-      "Escaneo OCR: fotografía del dictado manuscrito y corrección automática",
+      "Dictado escrito con teclado y corrección automática",
       "Corrección que explica cada falta, no solo la marca",
       "Dictados adaptativos generados a partir de los errores previos del alumno",
       "Adaptaciones NEE: OpenDyslexic, alto contraste y ritmo para TDAH",
@@ -70,12 +70,12 @@
     ],
     "faq": [
       {
-        "p": "¿Están protegidos los datos del alumnado?",
-        "r": "Sí. La plataforma sigue el RGPD educativo y no comparte datos del alumnado con terceros."
+        "p": "¿Los datos del alumnado pasan por proveedores externos?",
+        "r": "Sí. Para funcionar, la app usa proveedores externos, entre ellos el alojamiento, Google (acceso e inteligencia artificial) y un servicio de correo."
       },
       {
-        "p": "¿Cómo funciona la corrección por foto?",
-        "r": "El alumno hace el dictado a mano, lo fotografía y el sistema transcribe el texto con OCR. La IA lo compara con el original y explica cada falta, sin trabajo manual del docente."
+        "p": "¿Cómo funciona la corrección?",
+        "r": "El alumno escribe el dictado y el sistema lo compara con el original y explica cada falta, sin trabajo manual del docente."
       },
       {
         "p": "¿Qué adaptaciones NEE incluye?",
@@ -98,7 +98,7 @@
     ],
     "seo": {
       "title": "Dictados en catalán con IA y corrección automática para escuelas",
-      "description": "Dictados en catalán del A1 al C2 generados con IA por regla ortográfica. Corrección por foto que explica cada falta, con adaptaciones para dislexia y TDAH.",
+      "description": "Dictados en catalán del A1 al C2 generados con IA por regla ortográfica. Corrección automática que explica cada falta, con adaptaciones para dislexia y TDAH.",
       "keywords": "dictados en catalán, dictados catalán online, ortografía catalana, ejercicios ortografía catalana, dictados con IA, nivel C1 catalán, dictats.cat"
     },
     "problema": "Preparar dictados adaptados a cada nivel y corregirlos uno a uno lleva mucho trabajo. La app los genera en catalán del A1 al C2 y los corrige explicando cada falta, con adaptaciones para el alumnado con NEE.",
@@ -108,7 +108,7 @@
     "categoria": "Ajedrez 3D y matemáticas",
     "estatText": "En producción, accesible para la Escola Industrial",
     "resum": "Plataforma escolar de ajedrez 3D, pensamiento computacional y competencia matemática alineada con el Decreto 175/2022.",
-    "descripcio": "MatEscac une el tablero de ajedrez con el currículo de matemáticas de la Generalitat: vectores, algoritmos, invariantes y pensamiento computacional, jugando. El alumnado juega en 3D, aprende la notación algebraica como coordenadas cartesianas, programa bots con lógica de bloques y depura partidas como si fueran código. Los docentes crean liguillas, consultan las competencias por índice y exportan informes de grupo e individuales. Accesible para la Escola Industrial con cuenta de Google Classroom.",
+    "descripcio": "MatEscac une el tablero de ajedrez con el currículo de matemáticas de la Generalitat: vectores, algoritmos, invariantes y pensamiento computacional, jugando. El alumnado juega en 3D, aprende la notación algebraica como coordenadas cartesianas, programa bots con lógica de bloques y depura partidas como si fueran código. Los docentes crean liguillas, consultan las competencias por índice y exportan informes de grupo e individuales. Accesible para la Escola Industrial con la cuenta de Google del centro.",
     "seoLlarg": "El ajedrez es una herramienta clásica para desarrollar el pensamiento lógico, pero rara vez se integra en el currículo académico de forma estructurada. MatEscac cambia esta premisa conectando el juego directamente con las competencias matemáticas de la Generalitat. El tablero es un plano cartesiano (64 casillas = 8x8), cada movimiento es un vector y la lógica del juego se enseña como si fuera programación. Esto permite trabajar tres competencias en paralelo: geometría y vectores, pensamiento computacional y álgebra con invariantes. La interfaz 3D es una herramienta de comprensión profunda, no solo algo cosmético. Los docentes disponen de un panel para crear liguillas automáticas entre grupos, medir competencias con índices 0-100 y exportar informes académicos. Pensado especialmente para centros comprometidos con la exigencia matemática y el juego como herramienta pedagógica.",
     "funcionalitats": [
       "Tablero 3D interactivo con sombras, cámara orbital y selección de piezas",
@@ -120,7 +120,7 @@
       "Medallas y clasificaciones por participación, precisión y velocidad",
       "Espectadores: docentes y administradores observan partidas en directo",
       "Informes de grupo e individuales en CSV para la evaluación académica",
-      "Acceso con código de aula o cuenta de Google Classroom"
+      "Acceso con la cuenta de Google del centro y unión al grupo con código de aula"
     ],
     "faq": [
       {
@@ -136,12 +136,12 @@
         "r": "De momento, los torneos son por grupo dentro de cada centro. La futura arquitectura permitirá liguillas entre escuelas."
       },
       {
-        "p": "¿Cómo se conecta con Google Classroom?",
-        "r": "El alumnado entra con su cuenta @escolaindustrial.org (o equivalente) y se pueden importar grupos de Google Classroom automáticamente."
+        "p": "¿Cómo se entra?",
+        "r": "Con la cuenta de Google del centro; el alumnado se une a su grupo con el código de aula. No hay importación desde Google Classroom."
       },
       {
         "p": "¿Hay adaptaciones NEAE?",
-        "r": "Sí. Tiempo extra, niveles de dificultad configurables por alumno y más intentos sin penalización. Las adaptaciones se hacen por alumno y no dejan marca en el trabajo."
+        "r": "Ahora mismo no hay adaptaciones configurables por alumno."
       }
     ],
     "idiomes": [
@@ -166,14 +166,14 @@
   },
   "aules-sostenibles": {
     "categoria": "Educación ambiental",
-    "estatText": "En producción, acceso de lanzamiento gratuito",
+    "estatText": "En producción, por ahora para un solo centro",
     "resum": "Talleres, auditorías y recursos de educación ambiental para que docentes y centros pasen de las ideas a resultados ambientales medibles.",
     "descripcio": "Aules Sostenibles conecta el currículo con los retos ambientales cotidianos y convierte cada actividad en una mejora visible en el centro. La plataforma trabaja en dos niveles complementarios: el aula, con talleres y recursos pedagógicos listos para usar que llevan los ODS a clase sin empezar de cero; y el centro, con un panel global de sostenibilidad, auditorías e indicadores ambientales que permiten coordinar acciones y explicar el impacto de toda la escuela. El ciclo es siempre el mismo: se elige un reto, el alumnado observa, propone mejoras y documenta las acciones, y finalmente se mide la evolución y se comparten los resultados con equipos, familias y comunidad.",
-    "seoLlarg": "La educación ambiental deja de ser una declaración de intenciones cuando se puede medir. Aules Sostenibles propone un marco completo para trabajar la sostenibilidad de forma transversal, con datos reales del propio centro como punto de partida y con un resultado tangible al final de cada actividad. Las auditorías guiadas cubren energía, residuos, agua y hábitos, y generan el diagnóstico que da sentido a todo lo que viene después. El registro de evidencias permite documentar acciones y aprendizajes sin recoger datos sensibles del alumnado. Los rankings positivos y las insignias hacen visible el progreso y reconocen la constancia, en lugar de premiar solo el resultado final. Los informes salen preparados para compartir con el equipo directivo, las familias y la comunidad, algo especialmente útil para centros que quieren obtener o renovar el distintivo Escola Verda de Cataluña. Alineado con los Objetivos de Desarrollo Sostenible y disponible en catalán y castellano.",
+    "seoLlarg": "La educación ambiental deja de ser una declaración de intenciones cuando se puede medir. Aules Sostenibles propone un marco completo para trabajar la sostenibilidad de forma transversal, con datos reales del propio centro como punto de partida y con un resultado tangible al final de cada actividad. Las auditorías guiadas cubren energía, residuos, agua y hábitos, y generan el diagnóstico que da sentido a todo lo que viene después. El registro de evidencias permite documentar acciones y aprendizajes. Los rankings positivos y las insignias hacen visible el progreso y reconocen la constancia, en lugar de premiar solo el resultado final. Los informes salen preparados para compartir con el equipo directivo, las familias y la comunidad, algo especialmente útil para centros que quieren obtener o renovar el distintivo Escola Verda de Cataluña. Alineado con los Objetivos de Desarrollo Sostenible y disponible en catalán y castellano.",
     "funcionalitats": [
       "Retos de aula con un objetivo ambiental claro y un resultado tangible",
       "Auditorías guiadas de energía, residuos, agua y hábitos",
-      "Registro de evidencias sin datos sensibles del alumnado",
+      "Registro de evidencias con fotos y documentos",
       "Rankings positivos e insignias para hacer visible el progreso",
       "Panel global de sostenibilidad para la coordinación del centro",
       "Informes preparados para compartir con familias y comunidad",
@@ -195,7 +195,7 @@
       },
       {
         "p": "¿Se recogen datos del alumnado?",
-        "r": "El registro de evidencias está diseñado para documentar acciones y aprendizajes sin recoger datos sensibles del alumnado."
+        "r": "Sí: el correo y el rol de cada usuario, las respuestas de los cuestionarios y las fotos o documentos que se suban como evidencia. Conviene que no salgan personas."
       },
       {
         "p": "¿Qué incluye una auditoría guiada?",
@@ -211,7 +211,7 @@
       },
       {
         "p": "¿Cómo se accede?",
-        "r": "Con la cuenta autorizada del centro. No hace falta gestionar contraseñas."
+        "r": "Con la cuenta autorizada del centro. No hace falta gestionar contraseñas. Ahora mismo está configurada para un solo centro."
       }
     ],
     "idiomes": [
@@ -602,14 +602,14 @@
     "categoria": "Comunicación y acción tutorial",
     "estatText": "En línea, con demostración abierta del tablón de alumno",
     "resum": "Plataforma multicentro para comunicar, escuchar al alumnado y mejorar el acompañamiento tutorial: un punto de encuentro para toda la comunidad educativa.",
-    "descripcio": "El Taulell recoge la vida del centro en un solo lugar y la hace accesible a toda la comunidad educativa. Nace de una constatación sencilla: la información de un centro vive dispersa entre grupos de mensajería, circulares en papel, correos y tablones de anuncios que nadie mira. El resultado es ruido para las familias e información que no llega a quien la tiene que recibir. La plataforma ordena esta comunicación por grupo y por rol, y le añade una capa de escucha del alumnado pensada para la acción tutorial: detectar antes para acompañar mejor. Cada perfil de la comunidad —alumnado, familias, tutorías, equipo directivo— tiene una experiencia diferente según lo que le toca ver y lo que le toca hacer.",
-    "seoLlarg": "La acción tutorial se juega en gran parte en la información que llega a tiempo. Un tutor que sabe cómo va un grupo antes de que el problema estalle puede acompañar; uno que se entera tarde solo puede reaccionar. El Taulell trabaja este terreno con dos pilares: comunicación ordenada por grupo y rol, que reduce el ruido para las familias y evita que los avisos se pierdan entre canales; y escucha del alumnado, que da a las tutorías señales para detectar situaciones antes. Al ser multicentro, permite que cada centro mantenga su realidad y su proyecto educativo sin compartir datos con los demás. Pensado para sumar al proyecto de centro existente, no para sustituirlo.",
+    "descripcio": "El Taulell recoge la vida del centro en un solo lugar y la hace accesible a toda la comunidad educativa. Nace de una constatación sencilla: la información de un centro vive dispersa entre grupos de mensajería, circulares en papel, correos y tablones de anuncios que nadie mira. El resultado es ruido para las familias e información que no llega a quien la tiene que recibir. La plataforma ordena esta comunicación por grupo y por rol, y le añade una capa de escucha del alumnado pensada para la acción tutorial: detectar antes para acompañar mejor. Cada perfil de la comunidad —alumnado, delegados, tutorías, coordinación— tiene una experiencia diferente según lo que le toca ver y lo que le toca hacer.",
+    "seoLlarg": "La acción tutorial se juega en gran parte en la información que llega a tiempo. Un tutor que sabe cómo va un grupo antes de que el problema estalle puede acompañar; uno que se entera tarde solo puede reaccionar. El Taulell trabaja este terreno con dos pilares: comunicación ordenada por grupo y rol, que reduce el ruido y evita que los avisos se pierdan entre canales; y escucha del alumnado, que da a las tutorías señales para detectar situaciones antes. Al ser multicentro, permite que cada centro mantenga su realidad y su proyecto educativo sin compartir datos con los demás. Pensado para sumar al proyecto de centro existente, no para sustituirlo.",
     "funcionalitats": [
       "Tablón de centro con la información ordenada por grupo y por rol",
-      "Comunicación con las familias sin depender de grupos de mensajería",
+      "Comunicación por grupo sin depender de grupos de mensajería",
       "Escucha del alumnado orientada a la acción tutorial",
       "Señales para detectar situaciones antes y acompañar mejor",
-      "Experiencias diferenciadas para alumnado, familias, tutorías y dirección",
+      "Experiencias diferenciadas para alumnado, delegados, tutorías y coordinación",
       "Arquitectura multicentro: cada centro mantiene su realidad"
     ],
     "faq": [
@@ -618,8 +618,8 @@
         "r": "Hay una versión de pruebas accesible en eltaulell.aulaia.cat, pero el producto todavía está en construcción y pendiente de dominio propio. Si quieres probarlo en tu centro, escríbenos."
       },
       {
-        "p": "¿Sustituye a los grupos de mensajería de las familias?",
-        "r": "Ese es precisamente el objetivo: ordenar la comunicación por grupo y rol para que la información llegue a quien corresponde sin el ruido de los grupos abiertos."
+        "p": "¿Tiene acceso para las familias?",
+        "r": "Todavía no: ahora hay acceso para alumnado, delegados, tutorías y coordinación."
       }
     ],
     "idiomes": [
@@ -634,8 +634,8 @@
     ],
     "seo": {
       "title": "El Taulell: comunicación de centro y acción tutorial",
-      "description": "Plataforma educativa multicentro para comunicarse con las familias, escuchar al alumnado y mejorar el acompañamiento tutorial. Menos ruido, más acompañamiento.",
-      "keywords": "comunicación centro educativo, acción tutorial, plataforma familias escuela, tablón de centro, acompañamiento tutorial, escucha alumnado"
+      "description": "Plataforma educativa multicentro para comunicarse dentro del centro, escuchar al alumnado y mejorar el acompañamiento tutorial. Menos ruido, más acompañamiento.",
+      "keywords": "comunicación centro educativo, acción tutorial, tablón de centro, acompañamiento tutorial, escucha alumnado"
     },
     "problema": "Comunicarse con el alumnado y escucharlo requiere un espacio propio del centro. Una plataforma multicentro reúne a toda la comunidad educativa y mejora el acompañamiento tutorial.",
     "perfil": "Tutores y tutoras, equipos docentes y coordinaciones de Primaria y ESO."
@@ -645,7 +645,7 @@
     "estatText": "En producción · el alta de cada centro y de su profesorado la hacemos nosotros",
     "resum": "Aula virtual de acogida para alumnado recién llegado de ESO que aprende catalán: itinerario de unidades con instrucciones locutadas en la lengua puente de cada alumno y seguimiento para el docente de acogida.",
     "descripcio": "AulaAcull.cat tiene dos zonas. El alumno entra con la cuenta de Google del centro y ve su itinerario: las unidades que el docente ha asignado al grupo, en orden, con actividades de léxico, relacionar, clasificar, escuchar y elegir, rellenar huecos, lectura, dictado, grabar la voz o juego de rol, entre veintidós tipos. Cada instrucción está en catalán, con pictograma y botón para escucharla, y también se puede escuchar en la lengua puente del alumno (castellano, árabe, amazige, inglés, francés, rumano, ucraniano, urdu, panyabí o chino); el contenido es siempre en catalán. El docente de aula de acogida ve su grupo con un semáforo de alerta por alumno (inactividad, caída de aciertos, tiempo, reintentos, evidencias pendientes), asigna unidades al grupo, consulta la ficha de cada alumno y corrige las tareas abiertas y de voz con una rúbrica de tres niveles: en proceso, logrado, consolidado. No hay nota numérica ni ningún ranking.",
-    "seoLlarg": "El aula de acogida recibe alumnado que llega a mitad de curso, con lenguas de origen diversas y niveles de alfabetización diferentes, y el docente tiene que atenderlos a la vez con material a menudo en papel. AulaAcull.cat lleva este trabajo a un itinerario digital que el alumno puede seguir solo desde el primer día: la instrucción le llega en catalán y, si lo necesita, locutada en su lengua puente, pero la respuesta es siempre en catalán, que es la lengua meta. Las veinte unidades actuales cubren los niveles A0 y A1 con doscientas actividades, pictogramas de ARASAAC y locuciones propias.\n\nLa accesibilidad es una regla de diseño, no una opción: todo lo que se puede arrastrar también se puede hacer con dos toques, todo funciona con teclado y lector de pantalla, el color nunca es el único indicador y el rojo nunca significa «mal». Las actividades de voz no se corrigen solas: el alumno se graba, se escucha y decide si repite; el audio no sale de su navegador.\n\nPara el docente, el semáforo de alerta ordena el grupo por urgencia a partir de señales concretas y visibles, y las observaciones que escribe son texto libre que no entra en ningún automatismo. Cada centro solo ve sus datos, se guarda lo mínimo (nombre, inicial del apellido, correo del centro, lengua puente, curso e intentos) y no hay ninguna etiqueta de procedencia. La aplicación no crea cuentas por sí sola: el alta la hace el centro.",
+    "seoLlarg": "El aula de acogida recibe alumnado que llega a mitad de curso, con lenguas de origen diversas y niveles de alfabetización diferentes, y el docente tiene que atenderlos a la vez con material a menudo en papel. AulaAcull.cat lleva este trabajo a un itinerario digital que el alumno puede seguir solo desde el primer día: la instrucción le llega en catalán y, si lo necesita, locutada en su lengua puente, pero la respuesta es siempre en catalán, que es la lengua meta. Las veinte unidades actuales cubren los niveles A0 y A1 con doscientas actividades, pictogramas de ARASAAC y locuciones propias.\n\nLa accesibilidad es una regla de diseño, no una opción: todo lo que se puede arrastrar también se puede hacer con dos toques, todo funciona con teclado y lector de pantalla, el color nunca es el único indicador y el rojo nunca significa «mal». Las actividades de voz no se corrigen solas: el alumno se graba, se escucha y decide si repite; el audio no sale de su navegador.\n\nPara el docente, el semáforo de alerta ordena el grupo por urgencia a partir de señales concretas y visibles, y las observaciones que escribe son texto libre que no entra en ningún automatismo. Cada centro solo ve sus datos. La aplicación no crea cuentas por sí sola: el alta la hace el centro.",
     "funcionalitats": [
       "Itinerario por alumno con las unidades que el docente asigna al grupo",
       "Veintidós tipos de actividad: léxico, relacionar, clasificar, escuchar, rellenar huecos, lectura, dictado, voz, juego de rol y más",
@@ -655,7 +655,7 @@
       "Cola de corrección con rúbrica en proceso / logrado / consolidado, sin nota numérica",
       "Accesibilidad WCAG 2.2 AA: teclado, lector de pantalla, alternativa de un toque a todo arrastre",
       "Acceso con la cuenta de Google Workspace del centro; ninguna contraseña propia",
-      "Datos mínimos por centro, sin rankings ni etiquetas de procedencia; la voz no se guarda"
+      "Cada centro solo ve sus datos; sin rankings; la voz no se guarda"
     ],
     "faq": [
       {
@@ -758,7 +758,7 @@
   },
   "kipuk": {
     "categoria": "Educación física y cohesión",
-    "estatText": "En producción, abierto a centros con Google Workspace propio",
+    "estatText": "En producción, por ahora para un solo centro",
     "resum": "Plataforma de centro para organizar actividad física, ligas, equipos y retos cooperativos en el patio, sin depender de los móviles del alumnado.",
     "descripcio": "KIPUK convierte el patio y la Educación Física en un sistema inclusivo, visible y fácil de operar para el profesorado. Está diseñado para dos contextos que tienen que convivir: la preparación desde el aula con ordenador, y la operación rápida en el patio con un único iPad docente, tarjetas físicas y roles rotativos. El alumnado no necesita teléfono propio en ningún momento. El docente prepara una jornada en menos de diez minutos, crea equipos con reglas pedagógicas explicables y valida resultados en pocos toques; el alumnado sabe adónde ir, con quién está y qué rol tiene sin mirar ninguna pantalla.",
     "seoLlarg": "La gestión de una jornada de Educación Física suele repartirse entre papel, memoria y mensajes: hacer grupos, pasar lista, controlar pistas y registrar resultados. KIPUK recoge todo este flujo en una sola herramienta pensada para funcionar en el patio, no en un despacho. La diferencia de fondo es el criterio pedagógico: la clasificación combina resultado, asistencia, cooperación, juego limpio y esfuerzo con reglas visibles y revisables, de modo que no solo cuente ganar. El sorteo de equipos genera una propuesta explicable que el docente puede ajustar, y nunca infiere atributos sensibles: no clasifica por género, capacidad, origen ni nivel. La inteligencia artificial puede proponer, pero nunca decidir ni sancionar; todo resultado o reconocimiento requiere validación humana. Los datos del alumnado no se publican ni se envían a ningún modelo de IA, y el panel de proyección nunca muestra información sensible. Incluye un creador de torneos escolares con plantillas, fases, calendario, pistas y panel de recinto imprimible.",
@@ -770,7 +770,7 @@
       "Reconocimientos de juego limpio, participación, cuidado y cohesión",
       "Importación controlada de grupos desde Google Classroom",
       "Roles rotativos y puntos de encuentro para que el alumnado no necesite dispositivo",
-      "Informes de participación agregada, con auditoría de quién accede y cuándo"
+      "Informes de participación agregada"
     ],
     "faq": [
       {
@@ -783,11 +783,11 @@
       },
       {
         "p": "¿Qué pasa con los datos del alumnado?",
-        "r": "No se publican ni se envían a ningún modelo de IA. El acceso es por rol, las listas no son públicas y queda registro de cada acción sensible, con retención definida."
+        "r": "No se envían a ningún modelo de IA. La aplicación puede recoger pruebas físicas y adaptaciones, que son datos sensibles: habladlo con el centro antes de usarlas."
       },
       {
         "p": "¿Cómo empieza un centro?",
-        "r": "Solicita el alta desde esta web y registramos el dominio de vuestro Google Workspace. A partir de ahí, quien entra en kipuk.cat con la cuenta del centro queda dado de alta automáticamente; los roles de docente y coordinación los asigna el centro desde su propio panel de usuarios."
+        "r": "Ahora mismo la aplicación solo admite un centro. Si la queréis en el vuestro, solicitad el alta desde esta web y os diremos cuándo es posible."
       }
     ],
     "idiomes": [
@@ -812,14 +812,14 @@
     "categoria": "Simulación de negocio",
     "estatText": "En producción y abierto a centros de Formación Profesional",
     "resum": "Simulador educativo de restauración para Formación Profesional: 10 sesiones para crear y gestionar un restaurante, tomar decisiones y alcanzar objetivos de aprendizaje.",
-    "descripcio": "Chef Boss es un simulador educativo de gestión de restaurantes pensado para Formación Profesional. Cada equipo abre su restaurante y lo gestiona durante 10 sesiones, tomando decisiones reales sobre escandallos, costes, proveedores y clientes. La plataforma incorpora situaciones del sector como inspecciones sanitarias, bajas laborales o malas reseñas, e integra la inteligencia artificial como herramienta de análisis. Resuelve el problema del aprendizaje abstracto: costes, márgenes y presupuestos cobran sentido cuando hay un negocio en juego. El alumnado accede con un código de aula y un seudónimo de equipo, sin introducir datos personales.",
-    "seoLlarg": "La enseñanza de la gestión empresarial en los Ciclos Formativos de Hostelería y Turismo a menudo se percibe como abstracta y poco motivadora. Chef Boss pone al alumnado en la piel de un empresario real: cada equipo abre su restaurante y lo gestiona durante diez sesiones, decidiendo escandallos, proveedores, precios y personal con las consecuencias a la vista. La gamificación, la competición sana entre equipos y la proyección en directo del marcador generan un nivel de participación muy superior al de las metodologías tradicionales.\n\nLo que distingue a Chef Boss de un juego, sin embargo, es el panel del profesorado. Desde allí se preparan las sesiones, se sigue a cada equipo en directo y se recogen las evidencias del proceso, no solo el resultado final: objetivos de cada sesión, cuestionarios sorpresa con puntos formativos, rúbricas, coevaluación entre equipos y un dosier final. La sesión se abre, se pausa y se reanuda cuando el docente lo decide, de modo que el ritmo lo marca el aula y no el programa.\n\nLa propuesta de calificación es transparente, configurable y siempre revisable. La inteligencia artificial está como apoyo de análisis y de retorno formativo, nunca como juez: el criterio académico se queda en el centro. Todo se puede exportar a Excel y PDF para incorporarlo a la documentación del módulo.\n\nLa accesibilidad no es una pestaña de configuración: texto ampliado, contraste alto, tipografía legible, movimiento reducido y tareas segmentadas en objetivo, decisión, resultado y reflexión. Son apoyos de acceso, y las adaptaciones educativas siguen bajo criterio del centro y del profesorado.\n\nApta para CFGM y CFGS de Hostelería, Turismo y Administración. El alumnado entra con un código de aula y un seudónimo de equipo, sin introducir datos personales.",
+    "descripcio": "Chef Boss es un simulador educativo de gestión de restaurantes pensado para Formación Profesional. Cada equipo abre su restaurante y lo gestiona durante 10 sesiones, tomando decisiones reales sobre escandallos, costes, proveedores y clientes. La plataforma incorpora situaciones del sector como inspecciones sanitarias, bajas laborales o malas reseñas, e integra la inteligencia artificial como herramienta de análisis. Resuelve el problema del aprendizaje abstracto: costes, márgenes y presupuestos cobran sentido cuando hay un negocio en juego. El alumnado puede acceder con un código de aula y un seudónimo de equipo, sin introducir datos personales; si el docente importa la lista de clase, entra con su cuenta y se guardan sus datos.",
+    "seoLlarg": "La enseñanza de la gestión empresarial en los Ciclos Formativos de Hostelería y Turismo a menudo se percibe como abstracta y poco motivadora. Chef Boss pone al alumnado en la piel de un empresario real: cada equipo abre su restaurante y lo gestiona durante diez sesiones, decidiendo escandallos, proveedores, precios y personal con las consecuencias a la vista. La gamificación, la competición sana entre equipos y la proyección en directo del marcador generan un nivel de participación muy superior al de las metodologías tradicionales.\n\nLo que distingue a Chef Boss de un juego, sin embargo, es el panel del profesorado. Desde allí se preparan las sesiones, se sigue a cada equipo en directo y se recogen las evidencias del proceso, no solo el resultado final: objetivos de cada sesión, cuestionarios sorpresa con puntos formativos, rúbricas, coevaluación entre equipos y un dosier final. La sesión se abre, se pausa y se reanuda cuando el docente lo decide, de modo que el ritmo lo marca el aula y no el programa.\n\nLa propuesta de calificación es transparente, configurable y siempre revisable. La inteligencia artificial está como apoyo de análisis y de retorno formativo, nunca como juez: el criterio académico se queda en el centro. Todo se puede exportar a Excel y PDF para incorporarlo a la documentación del módulo.\n\nLa accesibilidad no es una pestaña de configuración: texto ampliado, contraste alto, tipografía legible, movimiento reducido y tareas segmentadas en objetivo, decisión, resultado y reflexión. Son apoyos de acceso, y las adaptaciones educativas siguen bajo criterio del centro y del profesorado.\n\nApta para CFGM y CFGS de Hostelería, Turismo y Administración. El alumnado puede acceder con un código de aula y un seudónimo de equipo, sin introducir datos personales; si el docente importa la lista de clase, entra con su cuenta y se guardan sus datos.",
     "funcionalitats": [
       "Simulación de restaurante por equipos durante 10 sesiones",
       "Escandallos y costes: el margen deja de ser un concepto abstracto",
       "Decisiones reales sobre proveedores, clientes y situaciones de crisis",
       "Trabaja emprendimiento, trabajo en equipo y seguridad alimentaria",
-      "Acceso con código de aula y seudónimo de equipo, sin datos personales",
+      "Acceso con código de aula y seudónimo de equipo; la lista con nombres es opcional",
       "Adaptaciones NEAE: texto grande, alto contraste, tipografía legible y movimiento reducido",
       "Marcador en directo para proyectar en el aula",
       "IA integrada como herramienta de análisis, nunca para poner notas"
@@ -835,7 +835,7 @@
       },
       {
         "p": "¿Hay que introducir datos personales?",
-        "r": "No. El alumnado accede con un código de aula y un seudónimo de equipo."
+        "r": "No es obligatorio: el alumnado puede acceder con un código de aula y un seudónimo de equipo. Si el docente importa la lista del centro, se guardan el nombre, el correo, las adaptaciones que indique y los resultados de evaluación."
       },
       {
         "p": "¿Cuánto dura una experiencia completa?",
@@ -879,13 +879,13 @@
     "categoria": "Aprendizaje-servicio",
     "estatText": "En construcción: primera versión hecha, pendiente de probar en el aula",
     "resum": "Plataforma de aprendizaje-servicio: el alumnado detecta necesidades reales de su entorno, propone soluciones y hace su seguimiento como proyecto educativo.",
-    "descripcio": "CiutatViva es una plataforma participativa que conecta al alumnado, las entidades y las administraciones locales para construir entornos más justos y habitables. El alumnado puede reportar una necesidad u oportunidad de mejora en su barrio con geolocalización, la comunidad debate y valida las propuestas, y las que tienen suficiente apoyo suben a la agenda municipal con plazos concretos de respuesta. Todo el proceso es abierto y rinde cuentas: cada participante recibe actualizaciones de sus propuestas. Apta para proyectos de aprendizaje-servicio (ApS) en ESO y Bachillerato.",
-    "seoLlarg": "El aprendizaje-servicio (ApS) es una de las metodologías más potentes para desarrollar la competencia ciudadana y el compromiso cívico del alumnado. CiutatViva ofrece el marco digital para que los proyectos de ApS tengan impacto real más allá del aula. El alumnado aprende a identificar problemas complejos, a argumentar propuestas y a negociar con instituciones reales, mientras desarrolla competencias digitales, sociales y de pensamiento crítico. La conexión con los ayuntamientos y las entidades locales convierte cada proyecto en una experiencia auténtica de ciudadanía activa.",
+    "descripcio": "CiutatViva es una plataforma de aprendizaje-servicio que conecta al alumnado, los centros y la ciudad. El alumnado trabaja en equipos un proyecto por fases: detecta una necesidad de su entorno, recoge evidencias con puntos en el mapa, fotografías y encuestas en la calle, planifica y ejecuta una actuación y compara los resultados. El profesorado revisa y aprueba las fases, y los proyectos terminados se pueden publicar en una galería con su aprobación. Apta para proyectos de aprendizaje-servicio (ApS) en ESO y Bachillerato.",
+    "seoLlarg": "El aprendizaje-servicio (ApS) es una de las metodologías más potentes para desarrollar la competencia ciudadana y el compromiso cívico del alumnado. CiutatViva ofrece el marco digital para que los proyectos de ApS tengan impacto real más allá del aula. El alumnado aprende a identificar problemas complejos, a argumentar propuestas mientras desarrolla competencias digitales, sociales y de pensamiento crítico. Los resultados agregados se pueden compartir con entidades colaboradoras.",
     "funcionalitats": [
-      "Mapa colaborativo de propuestas de mejora con geolocalización",
-      "Debate y validación comunitaria de cada propuesta",
-      "Conexión con ayuntamientos y entidades locales",
-      "Seguimiento abierto y rendición de cuentas",
+      "Mapa con la zona de estudio, puntos de observación y fotografías",
+      "Revisión y aprobación docente de las fases del proyecto",
+      "Encuestas en la calle, también sin conexión",
+      "Resultados con gráficos y galería pública de proyectos aprobados",
       "Portafolio de proyecto para la evaluación competencial"
     ],
     "faq": [],
@@ -901,7 +901,7 @@
     ],
     "seo": {
       "title": "CiutatViva: plataforma de aprendizaje-servicio para institutos",
-      "description": "Herramienta digital para proyectos de aprendizaje-servicio (ApS) en ESO y Bachillerato. El alumnado propone mejoras reales en su entorno al ayuntamiento.",
+      "description": "Herramienta digital para proyectos de aprendizaje-servicio (ApS) en ESO y Bachillerato. El alumnado detecta necesidades de su entorno, ejecuta una mejora y mide los resultados.",
       "keywords": "aprendizaje-servicio, ApS digital, proyecto ciudadanía escuela, participación ciudadana alumnado, competencia ciudadana ESO"
     },
     "problema": "El alumnado tiene pocas vías reales para proponer mejoras de su entorno. La plataforma de aprendizaje servicio permite detectar necesidades, proponer soluciones y hacer su seguimiento.",
@@ -910,9 +910,9 @@
   "museu-apagat": {
     "categoria": "Educación plástica y visual",
     "estatText": "En producción · 1.º de ESO, en uso en la Escola Industrial de Sabadell",
-    "resum": "Catorce misiones para aprender los elementos del lenguaje visual (punto, línea, forma, textura, color y composición) con apps de dibujo que se corrigen solas. Sin cuentas ni servidor: todo queda en el navegador de cada alumno.",
+    "resum": "Catorce misiones para aprender los elementos del lenguaje visual (punto, línea, forma, textura, color y composición) con apps de dibujo que se corrigen solas. Se entra con la cuenta de Google del centro y el progreso se guarda en el servidor.",
     "descripcio": "El Museo de la ciudad ha sufrido un apagón visual: las obras han perdido los contornos, las luces, los colores y las texturas. ARCA, un pequeño robot restaurador, recluta a la clase como aprendices de restauración. Cada sesión es una misión con nombre propio: recomponer una silueta con puntos, conseguir un gris variando la densidad, dar volumen a una esfera con tramas, recrear una composición geométrica, construir figuras con formas básicas, clasificar texturas, crear un patrón sin costuras, mezclar luces RGB y pigmentos CMY, colocar los colores en el círculo cromático o descubrir los engaños de la percepción. Todas las apps dan respuesta inmediata con texto e icono, nunca solo con color. Cada misión termina con un cuestionario corto autocorregido, una autoevaluación y un sello en el Carnet de Restaurador/a. En la misión final el alumnado crea una obra con un elemento de cada categoría, la cuelga en la Galería del museo y se lleva el dosier en PDF como diploma. El profesorado importa este PDF, recibe una propuesta de rúbrica de cuatro niveles por criterio con la evidencia encontrada, la revisa, la confirma y genera el documento de evaluación. Cada sesión trae una pista recuperada del museo: una obra de dominio público (Seurat, Van Gogh, Mondrian, Kandinsky, Cézanne, Morris, Gauguin) con una breve biografía.",
-    "seoLlarg": "Los elementos del lenguaje visual son el primer bloque de Educación Plástica y Visual en la ESO y, a la vez, el más difícil de hacer tangible: se puede explicar qué es la densidad de un punto o el contraste simultáneo, pero cuesta que el alumnado lo experimente. El Museu Apagat convierte cada concepto en una herramienta de dibujo con un reto concreto y una corrección automática que dice qué falta («la zona de luz tiene demasiada trama», «más verde, menos azul»). Los retos técnicos se corrigen solos; los expresivos y el proyecto final solo comprueban requisitos, y el juicio estético queda siempre en manos del docente.\n\nLa privacidad viene de serie: no hay servidor, ni cuentas, ni ningún dato que salga del navegador. El progreso de cada alumno se guarda en su dispositivo y viaja hacia el docente dentro de un PDF que la app sabe volver a leer. El profesorado puede decidir, misión a misión, si el reto obligatorio se hace dentro de la app o en papel, y en ese caso lo valora desde una tabla o importando un CSV. La vista de evolución del grupo muestra lo completado por misión, la distribución de niveles por criterio, quién va por debajo del ritmo y si cada alumno se sobrevalora o se infravalora respecto a lo que realmente hace. Las notas orientativas de todo el grupo se exportan en CSV y se vuelcan en la hoja de cálculo del centro.\n\nPensada para catorce sesiones de 55 minutos en 1.º de ESO, funciona en ordenador, Chromebook y tableta, con tipografía grande, contraste AA y ningún estado comunicado solo con color. Cada sesión tiene un botón para compartirla en Google Classroom y enlaces a plantillas de Canva para la portada del dosier y el diploma.",
+    "seoLlarg": "Los elementos del lenguaje visual son el primer bloque de Educación Plástica y Visual en la ESO y, a la vez, el más difícil de hacer tangible: se puede explicar qué es la densidad de un punto o el contraste simultáneo, pero cuesta que el alumnado lo experimente. El Museu Apagat convierte cada concepto en una herramienta de dibujo con un reto concreto y una corrección automática que dice qué falta («la zona de luz tiene demasiada trama», «más verde, menos azul»). Los retos técnicos se corrigen solos; los expresivos y el proyecto final solo comprueban requisitos, y el juicio estético queda siempre en manos del docente.\n\nSe entra con la cuenta de Google del centro. El progreso de cada alumno se guarda en el servidor de la aplicación, el docente puede seguirlo y el alumno puede recuperarlo desde otro ordenador; además, puede generar un dosier en PDF que la app sabe volver a leer. Si el docente usa la corrección de escaneados con IA, los trabajos se envían a un proveedor externo (Anthropic) que propone la corrección, y el docente la revisa. El profesorado puede decidir, misión a misión, si el reto obligatorio se hace dentro de la app o en papel, y en ese caso lo valora desde una tabla o importando un CSV. La vista de evolución del grupo muestra lo completado por misión, la distribución de niveles por criterio, quién va por debajo del ritmo y si cada alumno se sobrevalora o se infravalora respecto a lo que realmente hace. Las notas orientativas de todo el grupo se exportan en CSV y se vuelcan en la hoja de cálculo del centro.\n\nPensada para catorce sesiones de 55 minutos en 1.º de ESO, funciona en ordenador, Chromebook y tableta, con tipografía grande, contraste AA y ningún estado comunicado solo con color. Cada sesión tiene un botón para compartirla en Google Classroom y enlaces a plantillas de Canva para la portada del dosier y el diploma.",
     "funcionalitats": [
       "Catorce misiones con hilo narrativo y Carnet de Restaurador/a con sellos",
       "Trece apps de dibujo con autocorrección: puntos, densidad, línea expresiva, tramas, composición, formas, detective de formas, texturas, patrón seamless, RGB, CMY y círculo cromático, contrastes",
@@ -925,12 +925,12 @@
       "Exportación de notas orientativas del grupo en CSV",
       "Trece obras de arte de dominio público como pistas recuperadas",
       "Botón «Compartir en Classroom» y plantillas de Canva",
-      "Sin servidor ni cuentas: todos los datos se quedan en el navegador"
+      "Cuenta de Google del centro: el progreso se guarda en el servidor y el docente puede seguirlo"
     ],
     "faq": [
       {
         "p": "¿Hay que crear cuentas?",
-        "r": "No. La app no tiene servidor ni registro. Cada alumno trabaja en su navegador y entrega el dosier en PDF al docente."
+        "r": "Se entra con la cuenta de Google del centro; no hace falta ninguna contraseña nueva. El alta de cada centro la hacemos nosotros."
       },
       {
         "p": "¿Cómo evalúa el docente?",
@@ -946,7 +946,7 @@
       },
       {
         "p": "¿Dónde están los datos de los alumnos?",
-        "r": "En el navegador de cada alumno y en el del docente. Ningún dato se envía a ningún servidor; conviene hacer copias de seguridad desde la app."
+        "r": "En el servidor de la aplicación: cuenta, grupos, progreso y evaluaciones. La corrección de escaneados con IA, si se usa, envía los trabajos a un proveedor externo (Anthropic). Habladlo con el centro antes de usarla."
       },
       {
         "p": "¿Para qué curso es?",
@@ -965,10 +965,10 @@
     ],
     "seo": {
       "title": "El Museu Apagat: lenguaje visual en 1.º de ESO con apps de dibujo",
-      "description": "Catorce misiones de Plástica: punto, línea, forma, textura, color y composición con apps autocorregidas, dosier en PDF y rúbrica. Sin cuentas ni servidor.",
+      "description": "Catorce misiones de Plástica: punto, línea, forma, textura, color y composición con apps autocorregidas, dosier en PDF y rúbrica. Con la cuenta de Google del centro.",
       "keywords": "lenguaje visual ESO, educación plástica 1.º ESO, punto línea forma textura color, puntillismo app, círculo cromático interactivo, rúbrica educación plástica, aulaia.cat"
     },
-    "problema": "Aprender el lenguaje visual (punto, línea, forma, textura, color y composición) pide feedback constante. Catorce misiones con apps de dibujo que se corrigen solas, sin cuentas ni servidor.",
+    "problema": "Aprender el lenguaje visual (punto, línea, forma, textura, color y composición) pide feedback constante. Catorce misiones con apps de dibujo que se corrigen solas, con el progreso visible para el docente.",
     "perfil": "Docentes de educación visual y plástica y de ciencias sociales de ESO."
   },
   "la-claqueta": {
