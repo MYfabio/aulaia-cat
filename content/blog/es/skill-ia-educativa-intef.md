@@ -5,8 +5,8 @@ data: 2026-12-08
 autor: Fabio Martínez
 etiquetes: [IA en educación, INTEF, Claude, Recursos docentes]
 apps: []
-imatge: /blog/skill-ia-educativa-intef.webp
-imatgeAlt: Diagrama en tres pasos. A la izquierda, lo que le das a la skill: una actividad, una rúbrica, una app o las normas del centro. En medio, el decálogo del INTEF revisa la propuesta. A la derecha, lo que devuelve: supervisión docente, pensamiento crítico y privacidad del alumnado, más las tres mejoras prioritarias.
+imatge: /blog/skill-ia-educativa-intef.png
+imatgeAlt: Cartel con el título «¿Tu propuesta con IA cumple las pautas del INTEF?» y tres pasos: lo que le das a la skill, lo que revisa y lo que te devuelve.
 imatgeCredit: Ilustración del autor
 original: skill-ia-educativa-intef
 ---

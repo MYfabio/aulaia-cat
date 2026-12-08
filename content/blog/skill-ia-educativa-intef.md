@@ -5,8 +5,8 @@ data: 2026-12-08
 autor: Fabio Martínez
 etiquetes: [IA a l'educació, INTEF, Claude, Recursos docents]
 apps: []
-imatge: /blog/skill-ia-educativa-intef.webp
-imatgeAlt: Diagrama en tres passos. A l'esquerra, el que li dones a la skill: una activitat, una rúbrica, una app o les normes del centre. Al mig, el decàleg de l'INTEF revisa la proposta. A la dreta, el que retorna: supervisió docent, pensament crític i privacitat de l'alumnat, més les tres millores prioritàries.
+imatge: /blog/skill-ia-educativa-intef.png
+imatgeAlt: Cartell amb el títol «La teva proposta amb IA compleix les pautes de l'INTEF?» i tres passos: el que li dones a la skill, el que revisa i el que et torna.
 imatgeCredit: Il·lustració de l'autor
 ---
 
