@@ -10,6 +10,7 @@ const SECCIONS = [
   { id: "apps", estats: ["produccio"] },
   { id: "en-construccio", estats: ["construccio", "desenvolupament"] },
   { id: "en-preparacio", estats: ["presentacio"] },
+  { id: "aturades", estats: ["parada"] },
 ];
 
 export function Fitxa({ app, captura, lang = "ca" }) {

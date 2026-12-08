@@ -771,8 +771,8 @@
     "slug": "eltaulell",
     "nom": "El Taulell",
     "categoria": "Comunicació i acció tutorial",
-    "estat": "produccio",
-    "estatText": "En línia, amb demostració oberta del taulell d'alumne",
+    "estat": "parada",
+    "estatText": "Aturada: ara mateix no s'està desenvolupant",
     "icona": "📌",
     "domini": "eltaulell.aulaia.cat",
     "url": "https://eltaulell.aulaia.cat",
@@ -798,7 +798,7 @@
     "faq": [
       {
         "p": "En quin punt està?",
-        "r": "Hi ha una versió de proves accessible a eltaulell.aulaia.cat, però el producte encara està en construcció i pendent de domini propi. Si vols provar-lo al teu centre, escriu-nos."
+        "r": "El projecte està aturat. La versió de proves continua accessible a eltaulell.aulaia.cat."
       },
       {
         "p": "Té accés per a les famílies?",
