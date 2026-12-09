@@ -61,3 +61,10 @@ test("un rol ja comú escrit tal qual és vàlid, un de propi no", () => {
   assert.deepEqual(revisaCrida(`{ tipus: "alta.validada", centre: d, datos: { rol: "alumne" } }`).problemes, []);
   assert.ok(revisaCrida(`{ tipus: "alta.validada", centre: d, datos: { rol: "STUDENT" } }`).problemes.some(p => p.includes("rolComu")));
 });
+
+test("app en CommonJS que exporta amb module.exports compleix", () => {
+  const cjs = `const { creaAvisos, dominiDe, rolComu } = require('./aulaia/avisos.mjs');
+const enviarAvis = creaAvisos('dictats');
+module.exports = { enviarAvis, dominiDe, rolComu };`;
+  assert.deepEqual(revisaFitxerAvisos(cjs, ["dictats"]).problemes.filter(p => p.includes("falta")), []);
+});

@@ -16,6 +16,7 @@ function teFuncio(text, f) {
     || new RegExp(String.raw`export\s*\{[^}]*\b${nom}\b[^}]*\}`).test(text)
     || new RegExp(String.raw`export\s+const\s+${nom}\b`).test(text)
     || (SLUG_CAIXA.test(text) && new RegExp(String.raw`import\s*\{[^}]*\b${nom}\b[^}]*\}\s*from\s*["'][^"']*aulaia/avisos`).test(text))
+    || new RegExp(String.raw`module\.exports\s*=\s*\{[^}]*\b${nom}\b[^}]*\}`).test(text)
     || (nom === "enviarAvis" && SLUG_CAIXA.test(text));
 }
 
