@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FITXERS_AVISOS, revisaFitxerAvisos, cridesEnviarAvis, revisaCrida } from "./revisa-lib.mjs";
+import { FITXERS_AVISOS, SLUG_CAIXA, revisaFitxerAvisos, cridesEnviarAvis, revisaCrida } from "./revisa-lib.mjs";
 
 const arrel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const slugs = JSON.parse(fs.readFileSync(path.join(arrel, "data/apps.json"), "utf8")).map(a => a.slug);
@@ -22,9 +22,21 @@ function* fitxers(dir) {
   }
 }
 
+const text0 = (f) => fs.readFileSync(f, "utf8");
+
 function revisaApp(carpeta) {
   const res = { carpeta, slug: null, problemes: [], crides: 0, altaCompte: false, activitat: false };
-  const fitxerAvisos = FITXERS_AVISOS.map(f => path.join(carpeta, f)).find(f => fs.existsSync(f));
+  let fitxerAvisos = FITXERS_AVISOS.map(f => path.join(carpeta, f)).find(f => fs.existsSync(f));
+  // Si l'app fa servir la caixa però no té el fitxer de sempre, val el fitxer que crida creaAvisos("slug").
+  const potser = () => {
+    if (fitxerAvisos && SLUG_CAIXA.test(fs.readFileSync(fitxerAvisos, "utf8"))) return fitxerAvisos;
+    for (const f of fitxers(carpeta)) {
+      if (/(^|[\/])aulaia[\/]/.test(path.relative(carpeta, f)) || /\.test\.|\.spec\./.test(f)) continue;
+      if (SLUG_CAIXA.test(fs.readFileSync(f, "utf8"))) return f;
+    }
+    return fitxerAvisos;
+  };
+  fitxerAvisos = potser();
   if (!fitxerAvisos) {
     res.problemes.push("no té el fitxer d'avisos");
   } else {
@@ -35,7 +47,7 @@ function revisaApp(carpeta) {
   for (const f of fitxers(carpeta)) {
     const rel = path.relative(carpeta, f).replace(/\\/g, "/");
     if (/api\/alta-compte\/route\.(t|j)s$/.test(rel)) res.altaCompte = true;
-    if (f === fitxerAvisos || /(^|\/)(tests?|__tests__)\/|\.test\.|\.spec\./.test(rel)) continue;
+    if ((f === fitxerAvisos && !SLUG_CAIXA.test(text0(f))) || /(^|\/)(tests?|__tests__)\/|\.test\.|\.spec\./.test(rel)) continue;
     const text = fs.readFileSync(f, "utf8");
     if (text.includes("AULAIA_ACTIVITAT_CLAU")) res.activitat = true;
     for (const c of cridesEnviarAvis(text)) {

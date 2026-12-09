@@ -6,14 +6,27 @@ export const TIPUS_PERMESOS = ["alta.solicitud", "alta.validada", "baixa", "rol.
 export const ROLS_COMUNS = ["alumne", "docent", "coordinacio", "admin", "altre"];
 export const FITXERS_AVISOS = ["lib/avisos.ts", "src/lib/avisos.ts", "lib/avisos.js", "src/lib/avisos.js", "lib/avisos.mjs", "src/lib/avisos.mjs"];
 
-/** Revisa el fitxer d'avisos: slug, i les tres funcions exportades. */
+/** Peça de la caixa comuna (aulaia-caixa): l'app la fa servir amb creaAvisos("slug"). */
+export const SLUG_CAIXA = /\bcreaAvisos\(\s*["']([a-z0-9-]+)["']\s*\)/;
+
+/** Una funció compta com a present si es defineix, es reexporta o s'importa de la caixa. */
+function teFuncio(text, f) {
+  const nom = f;
+  return new RegExp(String.raw`export\s+(async\s+)?function\s+${nom}\b`).test(text)
+    || new RegExp(String.raw`export\s*\{[^}]*\b${nom}\b[^}]*\}`).test(text)
+    || new RegExp(String.raw`export\s+const\s+${nom}\b`).test(text)
+    || (SLUG_CAIXA.test(text) && new RegExp(String.raw`import\s*\{[^}]*\b${nom}\b[^}]*\}\s*from\s*["'][^"']*aulaia/avisos`).test(text))
+    || (nom === "enviarAvis" && SLUG_CAIXA.test(text));
+}
+
+/** Revisa el fitxer d'avisos: slug, i les tres funcions (pròpies o de la caixa). */
 export function revisaFitxerAvisos(text, slugsCataleg) {
   const problemes = [];
-  const slug = text.match(/\bapp:\s*["']([a-z0-9-]+)["']/)?.[1] ?? null;
+  const slug = text.match(SLUG_CAIXA)?.[1] ?? text.match(/\bapp:\s*["']([a-z0-9-]+)["']/)?.[1] ?? null;
   if (!slug) problemes.push("no s'hi troba l'slug de l'app");
   else if (!slugsCataleg.includes(slug)) problemes.push(`l'slug «${slug}» no és al catàleg`);
   for (const f of ["enviarAvis", "dominiDe", "rolComu"]) {
-    if (!new RegExp(`export\\s+(async\\s+)?function\\s+${f}\\b`).test(text)) problemes.push(`falta la funció ${f}`);
+    if (!teFuncio(text, f)) problemes.push(`falta la funció ${f}`);
   }
   return { slug, problemes };
 }
@@ -43,11 +56,16 @@ export function cridesEnviarAvis(text) {
 export function revisaCrida(cos) {
   const problemes = [];
   const tipus = cos.match(/\btipus:\s*["']([^"']+)["']/)?.[1] ?? null;
-  if (!tipus) problemes.push("no es veu el tipus");
+  if (!tipus) {
+    // Un tipus que arriba per variable (ajudant de l'app) no es pot comprovar aquí.
+    if (!/\btipus\s*[:,}]/.test(cos)) problemes.push("no es veu el tipus");
+  }
   else if (!TIPUS_PERMESOS.includes(tipus)) problemes.push(`tipus «${tipus}» no permès`);
   if (tipus !== "error" && /\bcentre:\s*null\b/.test(cos)) problemes.push("centre buit (ha de portar el domini)");
   if (!/\bcentre\s*[:,}]/.test(cos)) problemes.push("no porta centre");
-  if (/\brol\s*[:,}]/.test(cos) && !/rolComu\s*\(/.test(cos)) problemes.push("el rol no passa per rolComu");
+  // El rol ha de passar per rolComu, o ser ja un dels rols comuns escrit tal qual.
+  const rolLiteral = cos.match(/\brol\s*:\s*["']([a-z]+)["']/)?.[1];
+  if (/\brol\s*[:,}]/.test(cos) && !/rolComu\s*\(/.test(cos) && !(rolLiteral && ROLS_COMUNS.includes(rolLiteral))) problemes.push("el rol no passa per rolComu");
   if (/\b(email|correu|nom|name)\s*:/.test(cos.replace(/datos\s*:/, ""))) problemes.push("sembla que envia un nom o un correu");
   return { tipus, problemes };
 }
