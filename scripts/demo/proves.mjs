@@ -14,6 +14,7 @@ import { createSessionValue, rolDeSessio, isValidSession, clauDemoConfigurada } 
 import * as gestio from "../../lib/demo/gestio.mjs";
 import * as infra from "../../lib/demo/infra.mjs";
 import * as mesures from "../../lib/demo/mesures.mjs";
+import * as contractes from "../../lib/demo/contractes.mjs";
 import * as avisos from "../../lib/demo/avisos.mjs";
 import { resumirActivitat, horaDeReferencia, diaLocal, sumarDies } from "../../lib/activitat.mjs";
 import { veredictes, ESTATS } from "../../lib/fonaments.mjs";
@@ -81,6 +82,7 @@ function totaLaDemo() {
     events: gestio.eventsDeContactes(gestio.llistarContactes({}, ARA).map(c => c.id), ARA),
     tanda: gestio.properPendents({}, 5, ARA),
     plantilla: [gestio.REMITENT_DEMO, gestio.ASSUMPTE_DEMO, gestio.TEXT_DEMO],
+    contractes: contractes.llistarContractes(ARA),
     accessos: gestio.accessos(cataleg),
     panell: infra.getPanelData({ ambCost: true }, ARA),
     trafic: infra.getTrafficData(7, ARA),

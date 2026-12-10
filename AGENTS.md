@@ -16,6 +16,7 @@ Per a funcionalitat completa (formulari i panell), cal:
 - `PANEL_DEMO_PASSWORD` (opcional) per obrir la demostració del panell: qui entra amb aquesta contrasenya veu totes les seccions amb dades inventades (`lib/demo/`) i no pot desar ni enviar res. Sense la variable, la demo no existeix; ha de tenir 8 caràcters o més i no pot ser la mateixa que `PANEL_PASSWORD`. Canviar-la o treure-la tanca a l'instant les sessions de demo obertes. Prova local: configuració `aulaia-demo` de `.claude/launch.json` i `node --test scripts/demo/proves.mjs`
 - `ANTHROPIC_ADMIN_KEY` perquè `/panel/ia` pugui llegir el cost d'Anthropic (clau d'administrador de l'organització, només lectura; prova local amb `node scripts/cost-ia/provar.mjs`)
 - `RESEND_PANEL_KEY` perquè `/panel/correus` pugui llistar els enviaments de Resend per app (clau amb accés complet, perquè Resend no en té de només lectura; aquí només es llegeix; prova local amb `node scripts/correus/provar.mjs`)
+- `data/contracte.json` diu quina versió del contracte de tractament de dades és en vigor. `/panel/privacitat` només deixa apuntar acceptacions si `vigent` és `true`, i això només es fa quan un assessor ha revisat el text. Proves: `node --test scripts/contractes/proves.mjs`
 - `ACTIVITAT_CLAUS` perquè les apps puguin enviar el seu informe d'activitat a `/api/activitat` (JSON slug → empremta SHA-256 de la clau; `docs/informe-activitat.md`)
 
 ## Estructura
@@ -98,3 +99,13 @@ Els repositoris de les **altres apps** (radioescolar.cat, dictats.cat, etc.) apu
 3. Es pot borrar manualment la taula o falta backup?
 4. Hi ha límit de sol·licituds pendents o s'ha de fer alerta si passen de N?
 5. Els centres validats reben un email amb instruccions d'accés? De qui?
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
