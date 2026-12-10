@@ -57,7 +57,8 @@ export async function POST(request) {
     password = String(form.get("password") || "");
     const s = String(form.get("seguent") || "");
     // Nomes acceptem rutes internes, mai una URL externa.
-    if (s.startsWith("/") && !s.startsWith("//")) seguent = s;
+    // El navegador llegeix "/\\" com "//": per aixo es compara l origen ja resolt.
+    if (s.startsWith("/") && new URL(s, base).origin === new URL(base).origin) seguent = s;
   } catch {
     return NextResponse.json({ error: "Peticio invalida" }, { status: 400 });
   }

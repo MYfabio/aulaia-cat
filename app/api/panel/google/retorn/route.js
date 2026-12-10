@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { COOKIE_NAME, COOKIE_MAX_AGE, createSessionValue } from "../../../../../lib/panel-auth";
+import { COOKIE_NAME, COOKIE_MAX_AGE, createGoogleSessionValue } from "../../../../../lib/panel-auth";
 import {
   GOOGLE_TOKEN, GOOGLE_USERINFO, esAdminAutoritzat, llistaAdmins, stateValid,
 } from "../../../../../lib/panel-google.mjs";
@@ -65,7 +65,7 @@ export async function GET(request) {
   console.log("Panell: entrada amb Google");
   const response = NextResponse.redirect(new URL("/panel", base), { status: 303 });
   response.cookies.delete(GALETA_STATE);
-  response.cookies.set(COOKIE_NAME, await createSessionValue(secret), {
+  response.cookies.set(COOKIE_NAME, await createGoogleSessionValue(secret, info.email), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
