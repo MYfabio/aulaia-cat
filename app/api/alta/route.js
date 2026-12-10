@@ -4,6 +4,8 @@ import apps from "../../../data/apps.json";
 import { enviarTransaccional, baseDeCorreu } from "../../../lib/correu-central";
 import { validarRateLimit, extraerIp, validarEmailReal } from "../../../lib/rate-limit";
 import { motiuSpam } from "../../../lib/anti-spam";
+import contracte from "../../../data/contracte.json";
+import { versioVigent } from "../../../lib/contractes.mjs";
 
 /** URL publica real: dins del contenidor request.url apunta a localhost. */
 function baseUrl(request) {
@@ -221,7 +223,9 @@ export async function POST(request) {
   try {
     const rebuig = await motiuRebuig(request, dades);
     if (rebuig) return tornar(request, { error: rebuig, app: dades.app }, lang);
-    solicitud = await crearSolicitud(dades);
+    // La versio la posa el servidor: el formulari nomes diu si s ha marcat la casella.
+    const acordVersio = f.get("acord") === "si" ? versioVigent(contracte) : null;
+    solicitud = await crearSolicitud({ ...dades, acordVersio });
   } catch (e) {
     console.error("No s ha pogut desar la sol·licitud:", e.message);
     return tornar(request, { error: "desar", app: dades.app }, lang);

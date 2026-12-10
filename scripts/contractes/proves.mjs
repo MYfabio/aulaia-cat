@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { centresAmbContracte, validarAcceptacio, versioVigent, avuiLocal } from "../../lib/contractes.mjs";
+import { tokenAcord, llegirTokenAcord } from "../../lib/acord-enllac.mjs";
 import * as demo from "../../lib/demo/contractes.mjs";
 
 const alta = (app, centre, codi_centre = null, estat = "validada") => ({ app, centre, codi_centre, estat });
@@ -11,7 +12,7 @@ const contracte = (id, centre, extra = {}) => ({ id, centre, codi_centre: null, 
 test("sense un text en vigor no hi ha versió ni es pot acceptar", () => {
   for (const t of [undefined, {}, { versio: "1" }, { versio: "1", vigent: "true" }, { versio: " ", vigent: true }]) assert.equal(versioVigent(t), null);
   assert.equal(versioVigent({ versio: "1", vigent: true }), "1");
-  assert.deepEqual(validarAcceptacio({ signant: "Persona", carrec: "Direcció", data: "2026-01-10" }, null), { error: "text" });
+  assert.deepEqual(validarAcceptacio({ signant: "Persona", carrec: "Direcció", autoritzat: "si" }, null), { error: "text" });
 });
 
 test("un centre amb dues apps surt una vegada, encara que en una falti el codi", () => {
@@ -35,12 +36,20 @@ test("mana l'última anotació: al dia, versió antiga o retirat", () => {
   assert.equal(estat(contracte(1, "X", { retirat_el: "2026-02-02" }), contracte(2, "X")), "acceptat");
 });
 
-test("la data ha d'existir i no pot ser futura", () => {
-  const v = data => validarAcceptacio({ signant: "Persona", carrec: "Direcció", data }, "2", "2026-06-15").error;
-  assert.equal(v("2026-06-15"), undefined);
-  for (const d of ["2026-06-16", "2026-02-30", "15/06/2026", "", "1999-01-01"]) assert.equal(v(d), "data");
-  assert.equal(validarAcceptacio({ signant: " ", carrec: "Direcció", data: "2026-06-15" }, "2", "2026-06-15").error, "dades");
+test("cal nom, càrrec i la casella; la data és la del clic", () => {
+  const be = { signant: "Persona", carrec: "Direcció", autoritzat: "si" };
+  assert.equal(validarAcceptacio(be, "2", "2026-06-15").dades.data, "2026-06-15");
+  for (const mal of [{ signant: " " }, { carrec: "" }, { autoritzat: null }]) assert.equal(validarAcceptacio({ ...be, ...mal }, "2").error, "dades");
   assert.equal(avuiLocal(new Date("2026-06-15T22:30:00Z")), "2026-06-16");
+});
+
+test("l'enllaç d'un centre no es pot fabricar ni canviar de centre", () => {
+  const S = "secret-de-prova";
+  const a = tokenAcord("nom:institut pròva", S), b = tokenAcord("codi:08000001", S);
+  assert.equal(llegirTokenAcord(a, S), "nom:institut pròva");
+  assert.equal(llegirTokenAcord(a, "un-altre"), null);
+  assert.equal(llegirTokenAcord(b.split(".")[0] + "." + a.split(".")[1], S), null);
+  for (const x of ["", null, "a.b", a + ".x"]) assert.equal(llegirTokenAcord(x, S), null);
 });
 
 test("la demo té tots els estats i el fitxer real no s'activa sol", () => {

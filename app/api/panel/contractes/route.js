@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { nomesAdmin } from "../../../../lib/panell-rol";
-import { altesValidades, llistarContractes, crearContracte, retirarContracte, esborrarContracte } from "../../../../lib/db";
-import { avuiLocal, centresAmbContracte, validarAcceptacio, versioVigent } from "../../../../lib/contractes.mjs";
-import text from "../../../../data/contracte.json";
+import { retirarContracte, esborrarContracte } from "../../../../lib/db";
+import { avuiLocal } from "../../../../lib/contractes.mjs";
 import { baseUrlPublica } from "../google/util";
 
-/** Apunta, retira o esborra l acceptacio del contracte d un centre. */
+/** Retira o esborra l acceptacio del contracte d un centre. */
 export async function POST(request) {
   // Nomes l administrador: la demostracio no desa, no envia ni exporta res.
   const rebuig = await nomesAdmin();
@@ -25,21 +24,6 @@ export async function POST(request) {
   const accio = String(f.get("accio") || "");
 
   try {
-    if (accio === "acceptar") {
-      const vigent = versioVigent(text);
-      const { dades, error } = validarAcceptacio(
-        { signant: f.get("signant"), carrec: f.get("carrec"), data: f.get("data") }, vigent
-      );
-      if (error) return tornar("error", error);
-      // El centre surt de la llista del servidor, no del que digui el formulari.
-      const centres = centresAmbContracte(await altesValidades(), await llistarContractes(), vigent);
-      const centre = centres.find(c => c.clau === String(f.get("clau") || ""));
-      if (!centre) return tornar("error", "centre");
-      if (centre.estat === "acceptat") return tornar("error", "repetit");
-      await crearContracte({ ...dades, centre: centre.centre, codi_centre: centre.codi_centre });
-      return tornar("fet", "acceptar");
-    }
-
     const id = Number(f.get("id"));
     if (!Number.isInteger(id) || id <= 0 || id > 2147483647 || !["retirar", "esborrar"].includes(accio)) {
       return tornar("error", "peticio");

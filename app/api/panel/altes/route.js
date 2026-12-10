@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { nomesAdmin } from "../../../../lib/panell-rol";
-import { canviarEstat, esborrarSolicitud, query } from "../../../../lib/db";
+import { canviarEstat, esborrarSolicitud, query, acordDeSolicitud } from "../../../../lib/db";
 import { enviarCorreuValidacio } from "../../../../lib/correu";
 import { appAltaCompte, construirOrdreAlta, resumResultat } from "../../../../lib/alta-compte.mjs";
 import { enviarOrdreAlta } from "../../../../lib/alta-compte-envio";
@@ -88,6 +88,14 @@ export async function POST(request) {
     return tornar({ error: "desar" });
   }
   if (!fila) return tornar({ error: "nofound" });
+
+  if (accio === "validar") {
+    try {
+      await acordDeSolicitud(fila);
+    } catch (e) {
+      console.error("No s ha pogut desar l acord de dades:", e.message);
+    }
+  }
 
   // El correu no ha de fer fallar la validacio: si no surt, l estat ja ha
   // canviat i la solicitud es a la base.

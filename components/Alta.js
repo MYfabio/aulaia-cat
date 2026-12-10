@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { appsEn, base } from "../lib/i18n";
+import contracte from "../data/contracte.json";
+import { versioVigent } from "../lib/contractes.mjs";
 
 const T = {
   ca: {
@@ -27,6 +29,8 @@ const T = {
     correu: "Correu del centre *", correuNota: "Fes servir el correu amb què vols accedir després. Si és possible, el del domini del centre.",
     mesLeg: "Alguna cosa més", missatge: "Què voleu treballar? Voleu una demo? (opcional)", missatgePh: "Nombre de grups, nivells, calendari previst…",
     legal1: "En enviar aquest formulari acceptes que tractem les teves dades per respondre la sol·licitud, tal com s'explica a la",
+    acord1: "Puc actuar en nom del centre i accepto", acord2: "l'acord de tractament de dades",
+    acordNota: "Si no et pertoca a tu, deixa-ho sense marcar: enviarem un enllaç perquè ho accepti qui correspongui.",
     legal2: "política de privacitat", enviar: "Enviar la sol·licitud",
   },
   es: {
@@ -54,6 +58,8 @@ const T = {
     correu: "Correo del centro *", correuNota: "Usa el correo con el que quieras acceder después. Si es posible, el del dominio del centro.",
     mesLeg: "Algo más", missatge: "¿Qué queréis trabajar? ¿Queréis una demo? (opcional)", missatgePh: "Número de grupos, niveles, calendario previsto…",
     legal1: "Al enviar este formulario aceptas que tratemos tus datos para responder a la solicitud, tal como se explica en la",
+    acord1: "Puedo actuar en nombre del centro y acepto", acord2: "el acuerdo de tratamiento de datos (en catalán)",
+    acordNota: "Si no te corresponde a ti, déjalo sin marcar: enviaremos un enlace para que lo acepte quien corresponda.",
     legal2: "política de privacidad", enviar: "Enviar la solicitud",
   },
 };
@@ -177,6 +183,13 @@ export async function Alta({ lang, searchParams }) {
             <textarea id="missatge" name="missatge" rows={4} placeholder={t.missatgePh} />
           </div>
         </fieldset>
+
+        {versioVigent(contracte) && (
+          <p className="form-legal">
+            <label><input type="checkbox" name="acord" value="si" /> {t.acord1} <a href="/acord" target="_blank" rel="noopener">{t.acord2}</a>.</label>
+            <br />{t.acordNota}
+          </p>
+        )}
 
         <p className="form-legal">
           {t.legal1} <Link href="/privacitat">{t.legal2}</Link>.
