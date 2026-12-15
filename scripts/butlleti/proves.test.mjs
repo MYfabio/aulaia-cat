@@ -130,6 +130,56 @@ test("circuit sencer", { skip: !process.env.PGLITE && "falta PGLITE" }, async t 
     assert.equal((await dades.resumButlleti()).actius, 4, "rebre un correu de servei no apunta ningu");
   });
 
+  await t.test("apuntar-se des de /butlleti: cal confirmar, i no diu qui hi es", async () => {
+    const alta = await import("../../app/api/butlleti/alta/route.js");
+    const conf = await import("../../app/api/butlleti/confirmar/route.js");
+    let ip = 0;
+    const demana = (correu, extra = {}) => {
+      const f = new FormData();
+      for (const [k, v] of Object.entries({ correu, idioma: "es", ...extra })) f.set(k, v);
+      return alta.POST(new Request("http://localhost/api/butlleti/alta", { method: "POST", body: f, headers: { host: "localhost:3000", "x-real-ip": extra.ip || "10.0.0." + ++ip } })).then(r => r.headers.get("location"));
+    };
+    const estat = async c => (await files(`SELECT butlleti FROM subscripcions WHERE correu = '${c}'`))[0]?.butlleti;
+    correus.length = 0;
+    const ok = await demana("Nou@x.test");
+    assert.match(ok, /\/es\/butlleti\?enviat=1$/);
+    assert.equal(correus.length, 1);
+    assert.equal(await estat("nou@x.test"), "no");
+    assert.equal(await demana("nou@x.test"), ok, "repetir no envia un segon correu");
+    assert.equal(await demana("c@x.test"), ok, "qui ja hi es rep la mateixa resposta");
+    assert.equal(await demana("bot@x.test", { web: "spam" }), ok);
+    assert.equal(correus.length, 1);
+    assert.match(await demana("dolent"), /error=email/);
+
+    const url = correus[0].text.match(/https:\S+confirmar\S+/)[0];
+    assert.equal((await conf.GET(new Request(url))).status, 200);
+    assert.equal(await estat("nou@x.test"), "no", "obrir l enllaç no apunta");
+    assert.equal((await conf.POST(new Request(url, { method: "POST" }))).status, 200);
+    assert.equal(await estat("nou@x.test"), "actiu");
+    assert.equal((await conf.POST(new Request(url, { method: "POST" }))).status, 400, "un sol us");
+
+    await demana("tard@x.test");
+    await files("UPDATE subscripcions SET confirma_el = now() - interval '49 hours' WHERE correu = 'tard@x.test'");
+    assert.equal((await conf.POST(new Request(correus.at(-1).text.match(/https:\S+confirmar\S+/)[0], { method: "POST" }))).status, 400, "caducat");
+
+    for (let i = 0; i < 5; i++) await demana(`m${i}@x.test`, { ip: "9.9.9.9" });
+    assert.match(await demana("m6@x.test", { ip: "9.9.9.9" }), /error=limit/);
+    process.env.BUTLLETI_ACTIU = "";
+    assert.equal((await alta.POST(new Request("http://localhost/x", { method: "POST" }))).status, 404);
+    process.env.BUTLLETI_ACTIU = "si";
+  });
+
+  await t.test("termini de conservacio: nomes cau el que te mes de dos anys", async () => {
+    await files("UPDATE solicituds SET creada_el = now() - interval '25 months' WHERE id = 1");
+    await files("UPDATE solicituds SET creada_el = now() - interval '23 months' WHERE id = 2");
+    assert.deepEqual(await db.esborrarCaducades(), { altes: 1, missatges: 0 });
+    await files("UPDATE subscripcions SET creat_el = now() - interval '25 months'");
+    const actius = (await dades.resumButlleti()).actius;
+    assert.ok((await dades.esborrarNoSubscrites()) > 0);
+    assert.equal((await dades.resumButlleti()).actius, actius, "qui hi esta apuntat no s esborra");
+    assert.deepEqual((await files("SELECT id FROM solicituds")).map(r => r.id), [2]);
+  });
+
   await t.test("sense base de dades, el correu de servei surt igual", async () => {
     globalThis.__aulaiaPool = { query: async () => { throw new Error("caiguda"); } };
     correus.length = 0;

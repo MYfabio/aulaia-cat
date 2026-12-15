@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import apps from "../../../data/apps.json";
 import { llegirEsdevenimentsEntre } from "../../../lib/avisos-estat";
-import { comptarPerEstat, llegirActivitat, solicitudsEntre } from "../../../lib/db";
+import { comptarPerEstat, esborrarCaducades, llegirActivitat, solicitudsEntre } from "../../../lib/db";
+import { esborrarNoSubscrites } from "../../../lib/butlleti-dades";
 import { getPanelData } from "../../../lib/railway";
 import { getCostAnthropic, teClauAdmin } from "../../../lib/anthropic-admin";
 import { enviarCorreu } from "../../../lib/correu";
@@ -27,6 +28,15 @@ export async function POST(request) {
   let data;
   try { data = JSON.parse(cos)?.data; } catch { data = null; }
   if (!dataRecent(data)) return NextResponse.json({ ok: false, motiu: "data" }, { status: 400 });
+
+  // Termini de conservacio (dos cursos). Si falla, el resum surt igual i es torna a provar dilluns vinent.
+  try {
+    const fora = await esborrarCaducades();
+    await esborrarNoSubscrites();
+    if (fora.altes || fora.missatges) console.log(`Termini de conservació: ${fora.altes} sol·licituds i ${fora.missatges} missatges esborrats`);
+  } catch (e) {
+    console.error("Termini de conservació: " + e.message);
+  }
 
   const setmana = setmanaAnterior(new Date());
   const noDisponible = [];
