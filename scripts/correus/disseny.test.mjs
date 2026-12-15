@@ -33,6 +33,8 @@ for (const tipus of TIPUS_VALIDS) for (const idioma of ["ca", "es"]) {
     const acces = tipus === "enllac-acces", intern = tipus.endsWith("avis-intern");
     assert.equal(ultim.html.includes("/#apps"), !acces && !intern);
     assert.equal(ultim.text.includes("/#apps"), !acces && !intern);
+    assert.ok(ultim.html.includes("https://www.aulaia.cat/privacitat"));
+    assert.equal(ultim.text.includes("https://www.aulaia.cat/privacitat"), !acces && !intern);
     if (ultim.text.includes(ENLLAC)) assert.ok(ultim.html.includes('href="' + ENLLAC.replace("&", "&amp;") + '"'));
     desar(`${tipus}-${idioma}`);
   });
