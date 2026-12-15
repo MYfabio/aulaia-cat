@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { FLUXOS, ESTATS_FLUX, estatFlux } from "../../lib/automatitzacions.mjs";
 
 test("cada flux té nom, funció, estat conegut i motiu", () => {
-  assert.equal(FLUXOS.length, 8);
+  assert.equal(FLUXOS.length, 9);
   for (const f of FLUXOS) {
     assert.ok(f.nom && f.funcio && f.motiu, f.clau);
     assert.ok(ESTATS_FLUX[f.estat], `estat desconegut a ${f.clau}`);

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verificarEmail } from "../../../lib/db";
+import { subscriure } from "../../../lib/butlleti-dades";
 import { escaparHtml } from "../../../lib/html.mjs";
 
 /**
@@ -22,6 +23,15 @@ export async function GET(request) {
     if (!resultado) {
       // Token no válido o ya verificado
       return NextResponse.redirect(new URL("/alta?error=token", request.url), { status: 303 });
+    }
+
+    // El butlletí nomes s activa aqui: qui confirma des del correu n es el propietari.
+    if (resultado.butlleti) {
+      try {
+        await subscriure(resultado.contacte_email, resultado.butlleti);
+      } catch (e) {
+        console.error("No s ha pogut apuntar al butlletí:", e.message);
+      }
     }
 
     // El nom del centre i el correu els ha escrit qui ha omplert el formulari

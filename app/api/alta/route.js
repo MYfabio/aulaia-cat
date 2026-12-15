@@ -5,6 +5,7 @@ import { enviarTransaccional, baseDeCorreu } from "../../../lib/correu-central";
 import { validarRateLimit, extraerIp, validarEmailReal } from "../../../lib/rate-limit";
 import { motiuSpam } from "../../../lib/anti-spam";
 import contracte from "../../../data/contracte.json";
+import { butlletiActiu } from "../../../lib/butlleti-dades";
 import { versioVigent } from "../../../lib/contractes.mjs";
 
 /** URL publica real: dins del contenidor request.url apunta a localhost. */
@@ -173,7 +174,7 @@ async function avisar(dades, tokenVerif, baseUrl, idioma = "ca") {
         per: dades.contacteEmail,
         app: dades.app,
         // La base ve de capçaleres de la peticio: si no es un host nostre, la canonica.
-        dades: { ...dadesComunes, enllac: `${baseDeCorreu(baseUrl)}/api/verif?token=${tokenVerif}` },
+        dades: { ...dadesComunes, butlleti: Boolean(dades.butlleti), enllac: `${baseDeCorreu(baseUrl)}/api/verif?token=${tokenVerif}` },
       })
     : enviarTransaccional({ tipus: "alta-rebuda", per: dades.contacteEmail, ...comu });
 
@@ -225,6 +226,7 @@ export async function POST(request) {
     if (rebuig) return tornar(request, { error: rebuig, app: dades.app }, lang);
     // La versio la posa el servidor: el formulari nomes diu si s ha marcat la casella.
     const acordVersio = f.get("acord") === "si" ? versioVigent(contracte) : null;
+    dades.butlleti = butlletiActiu() && f.get("butlleti") === "si" ? lang : null;
     solicitud = await crearSolicitud({ ...dades, acordVersio });
   } catch (e) {
     console.error("No s ha pogut desar la sol·licitud:", e.message);

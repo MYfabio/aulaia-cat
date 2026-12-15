@@ -2,6 +2,7 @@ import Link from "next/link";
 import { appsEn, base } from "../lib/i18n";
 import contracte from "../data/contracte.json";
 import { versioVigent } from "../lib/contractes.mjs";
+import { butlletiActiu } from "../lib/butlleti-dades";
 
 const T = {
   ca: {
@@ -31,6 +32,8 @@ const T = {
     legal1: "En enviar aquest formulari acceptes que tractem les teves dades per respondre la sol·licitud, tal com s'explica a la",
     acord1: "Puc actuar en nom del centre i accepto", acord2: "l'acord de tractament de dades",
     acordNota: "Si no et pertoca a tu, deixa-ho sense marcar: enviarem un enllaç perquè ho accepti qui correspongui.",
+    butlleti: "Vull rebre les publicacions i novetats d'aulaia.cat per correu (opcional).",
+    butlletiNota: "Un butlletí cada quinze dies, com a molt. T'hi pots donar de baixa quan vulguis des del mateix correu.",
     legal2: "política de privacitat", enviar: "Enviar la sol·licitud",
   },
   es: {
@@ -60,6 +63,8 @@ const T = {
     legal1: "Al enviar este formulario aceptas que tratemos tus datos para responder a la solicitud, tal como se explica en la",
     acord1: "Puedo actuar en nombre del centro y acepto", acord2: "el acuerdo de tratamiento de datos (en catalán)",
     acordNota: "Si no te corresponde a ti, déjalo sin marcar: enviaremos un enlace para que lo acepte quien corresponda.",
+    butlleti: "Quiero recibir las publicaciones y novedades de aulaia.cat por correo (opcional).",
+    butlletiNota: "Un boletín cada quince días, como mucho. Puedes darte de baja cuando quieras desde el mismo correo.",
     legal2: "política de privacidad", enviar: "Enviar la solicitud",
   },
 };
@@ -188,6 +193,13 @@ export async function Alta({ lang, searchParams }) {
           <p className="form-legal">
             <label><input type="checkbox" name="acord" value="si" /> {t.acord1} <a href="/acord" target="_blank" rel="noopener">{t.acord2}</a>.</label>
             <br />{t.acordNota}
+          </p>
+        )}
+
+        {butlletiActiu() && (
+          <p className="form-legal">
+            <label><input type="checkbox" name="butlleti" value="si" /> {t.butlleti}</label>
+            <br />{t.butlletiNota}
           </p>
         )}
 

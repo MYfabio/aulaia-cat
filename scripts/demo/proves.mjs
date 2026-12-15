@@ -15,6 +15,7 @@ import * as gestio from "../../lib/demo/gestio.mjs";
 import * as infra from "../../lib/demo/infra.mjs";
 import * as mesures from "../../lib/demo/mesures.mjs";
 import * as contractes from "../../lib/demo/contractes.mjs";
+import * as butlleti from "../../lib/demo/butlleti.mjs";
 import * as avisos from "../../lib/demo/avisos.mjs";
 import { resumirActivitat, horaDeReferencia, diaLocal, sumarDies } from "../../lib/activitat.mjs";
 import { veredictes, ESTATS } from "../../lib/fonaments.mjs";
@@ -83,6 +84,7 @@ function totaLaDemo() {
     tanda: gestio.properPendents({}, 5, ARA),
     plantilla: [gestio.REMITENT_DEMO, gestio.ASSUMPTE_DEMO, gestio.TEXT_DEMO],
     contractes: contractes.llistarContractes(ARA),
+    butlleti: butlleti.resumButlleti(ARA),
     accessos: gestio.accessos(cataleg),
     panell: infra.getPanelData({ ambCost: true }, ARA),
     trafic: infra.getTrafficData(7, ARA),
@@ -125,7 +127,7 @@ test("els fitxers de la demo no llegeixen cap variable d'entorn ni criden cap se
 
 /* ---------- Cap pagina se salta el punt unic ---------- */
 
-const PROHIBITS = /from\s+["'][./]+\/(?:lib\/(?:db|railway|search-console|anthropic-admin|resend-panel|contactes-correu|correu|correu-central)|data\/accessos\.json)["']/;
+const PROHIBITS = /from\s+["'][./]+\/(?:lib\/(?:db|railway|search-console|anthropic-admin|resend-panel|contactes-correu|correu|correu-central|butlleti-dades|butlleti-enviament)|data\/accessos\.json)["']/;
 
 test("cap pagina del panell demana dades pel seu compte", () => {
   const pagines = fitxers(join(ARREL, "app", "(ca)", "panel"), c => c.endsWith(".js"));

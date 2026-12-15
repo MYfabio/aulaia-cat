@@ -11,6 +11,7 @@ const SECCIONS = [
   { href: "/panel/missatges", text: "Missatges", icona: "M4 5h16v11H9l-5 4z" },
   { href: "/panel/contactes", text: "Contactes", icona: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6" },
   { href: "/panel/correus", text: "Correus enviats", icona: "M3 6h18v12H3zM3 7l9 6 9-6" },
+  { href: "/panel/butlleti", text: "Butlletí", icona: "M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4" },
   { href: "/panel/accessos", text: "Accessos", icona: "M15 7a4 4 0 1 1-3.5 6L4 20.5V17h3v-3h3l1.5-1.5A4 4 0 0 1 15 7" },
   { href: "/panel/trafic", text: "Trafic", icona: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
   { href: "/panel/activitat", text: "Activitat", icona: "M3 12h4l3-8 4 16 3-8h4" },
