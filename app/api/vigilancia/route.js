@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import apps from "../../../data/apps.json";
 import { enviarCorreu } from "../../../lib/correu";
-import { correuVigilancia, llegirAvis, signaturaValida } from "../../../lib/vigilancia.mjs";
+import { htmlVigilancia } from "../../../lib/correu-informes.mjs";
+import { MOTIUS_IA, correuVigilancia, llegirAvis, signaturaValida } from "../../../lib/vigilancia.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export async function POST(request) {
   const per = process.env.AVIS_VIGILANCIA_EMAIL || process.env.AVIS_ALTES_EMAIL || "fabio.martinez@escolaindustrial.org";
   const { assumpte, text } = correuVigilancia(r.canvis, nomApp);
   try {
-    await enviarCorreu({ to: per, subject: assumpte, text });
+    await enviarCorreu({ to: per, subject: assumpte, text, html: htmlVigilancia(r.canvis, nomApp, { motiusIa: MOTIUS_IA }) });
   } catch (e) {
     console.error("Vigilància: no s'ha pogut enviar el correu:", e.message);
     return NextResponse.json({ ok: false, motiu: "correu" }, { status: 502 });

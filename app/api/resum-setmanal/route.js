@@ -7,7 +7,8 @@ import { getPanelData } from "../../../lib/railway";
 import { getCostAnthropic, teClauAdmin } from "../../../lib/anthropic-admin";
 import { enviarCorreu } from "../../../lib/correu";
 import { dataRecent, signaturaValida } from "../../../lib/vigilancia.mjs";
-import { caigudes, construirCorreu, costIaPerApp, errors, persones, publicacions, setmanaAnterior } from "../../../lib/resum-setmanal.mjs";
+import { htmlResumSetmanal } from "../../../lib/correu-informes.mjs";
+import { MOTIUS, caigudes, construirCorreu, costIaPerApp, errors, persones, publicacions, setmanaAnterior } from "../../../lib/resum-setmanal.mjs";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -79,9 +80,11 @@ export async function POST(request) {
   };
 
   const per = process.env.AVIS_VIGILANCIA_EMAIL || process.env.AVIS_ALTES_EMAIL || "fabio.martinez@escolaindustrial.org";
-  const { assumpte, text } = construirCorreu(dades, nomApp, { limitRailway: Number(process.env.LIMIT_RAILWAY_USD) || 15 });
+  const limitRailway = Number(process.env.LIMIT_RAILWAY_USD) || 15;
+  const { assumpte, text } = construirCorreu(dades, nomApp, { limitRailway });
+  const html = htmlResumSetmanal(dades, nomApp, { limitRailway, motius: MOTIUS });
   try {
-    await enviarCorreu({ to: per, subject: assumpte, text });
+    await enviarCorreu({ to: per, subject: assumpte, text, html });
   } catch (e) {
     console.error("Resum setmanal: no s'ha pogut enviar el correu:", e.message);
     return NextResponse.json({ ok: false, motiu: "correu" }, { status: 502 });

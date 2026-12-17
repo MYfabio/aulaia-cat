@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { nomesAdmin } from "../../../../lib/panell-rol";
 import { llistarSolicituds } from "../../../../lib/db";
 import { enviarCorreu } from "../../../../lib/correu";
+import { htmlPendents } from "../../../../lib/correu-informes.mjs";
 import apps from "../../../../data/apps.json";
 
 const nomApp = slug => apps.find(a => a.slug === slug)?.nom || slug;
@@ -44,7 +45,8 @@ export async function POST(request) {
     await enviarCorreu({
       to: "fabio.martinez@escolaindustrial.org",
       subject: `Resum: ${solicituds.length} sol·licituds noves a validar`,
-      text
+      text,
+      html: htmlPendents(solicituds, nomApp),
     });
 
     return NextResponse.json({
