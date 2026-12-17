@@ -24,6 +24,8 @@ export async function POST(request) {
   const tornar = (clau, valor) => {
     const url = new URL("/panel/automatitzacions", baseUrlPublica(request));
     url.searchParams.set(clau, valor);
+    // L avis surt a la seccio dels correus, al final de la pagina.
+    url.hash = "correus";
     return NextResponse.redirect(url, { status: 303 });
   };
   try {
