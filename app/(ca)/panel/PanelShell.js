@@ -44,6 +44,7 @@ export default function PanelShell({ children, demo = false }) {
   const [fosc, setFosc] = useState(false);
   const [obert, setObert] = useState(false);
   const [aturat, setAturat] = useState(false);
+  const [amagat, setAmagat] = useState(false);
 
   // A la demostracio, un boto que desa o envia torna aqui amb ?demo=lectura
   // (proxy.js): es diu que no s ha fet res i es neteja l adreça.
@@ -61,6 +62,7 @@ export default function PanelShell({ children, demo = false }) {
     try {
       const g = localStorage.getItem("panel-tema");
       if (g === "clar" || g === "fosc" || g === "sistema") setTema(g);
+      setAmagat(localStorage.getItem("panel-menu") === "amagat");
     } catch {}
   }, []);
 
@@ -79,6 +81,13 @@ export default function PanelShell({ children, demo = false }) {
     try { localStorage.setItem("panel-tema", id); } catch {}
   }
 
+  // Nomes a pantalles amples: al mobil el menu ja s obre i es tanca amb el boto de les ratlles.
+  function canviaMenu() {
+    const nou = !amagat;
+    setAmagat(nou);
+    try { localStorage.setItem("panel-menu", nou ? "amagat" : "visible"); } catch {}
+  }
+
   // La pantalla d entrada va sola, pero respecta el tema.
   const entrar = ruta === "/panel/entrar";
   const actiu = href => (href === "/panel" ? ruta === "/panel" : ruta === href || ruta.startsWith(href + "/"));
@@ -89,7 +98,7 @@ export default function PanelShell({ children, demo = false }) {
         <main className="pl-main pl-main-sol">{children}</main>
       ) : (
         <>
-          <aside className={"pl-side" + (obert ? " is-open" : "")}>
+          <aside id="pl-menu" className={"pl-side" + (obert ? " is-open" : "") + (amagat ? " is-amagat" : "")}>
             <div className="pl-brand">
               <span className="pl-brand-marca" aria-hidden="true">a</span>
               <span>aulaia<small>{demo ? "demostració" : "panell"}</small></span>
@@ -127,6 +136,10 @@ export default function PanelShell({ children, demo = false }) {
               <button type="button" className="pl-burger" onClick={() => setObert(o => !o)}
                       aria-label="Obrir el menu" aria-expanded={obert}>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </button>
+              <button type="button" className="pl-amaga" onClick={canviaMenu} aria-controls="pl-menu" aria-expanded={!amagat}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={amagat ? "M4 5h16v14H4zM9 5v14M13 10l2.500 2-2.500 2" : "M4 5h16v14H4zM9 5v14M16 10l-2.500 2 2.500 2"} /></svg>
+                {amagat ? "Mostra el menú" : "Amaga el menú"}
               </button>
               <span className="pl-top-titol">{(SECCIONS.find(s => actiu(s.href)) || SECCIONS[0]).text}</span>
               {demo && <span className="pl-demo-marca">Demostració</span>}

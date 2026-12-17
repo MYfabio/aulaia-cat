@@ -58,6 +58,8 @@ test("totals per mes i per any; el que falta es diu", () => {
   assert.deepEqual(r.mesos.map(m => m.incomplet), [false, true, false]);
   assert.deepEqual(r.anys.map(a => [a.any, a.mesos, a.total]), [["2026", 2, 26], ["2027", 1, 32]]);
   assert.equal(r.total.total, 58);
+  const p = calcularDespeses({ railway: [], api: [], despeses: [d({ des_de: "2026-12" }), d({ des_de: "2026-12", periode: "unic", import_centims: 5000 })], taxa: 1, ara: new Date("2027-01-15T12:00:00Z") });
+  assert.deepEqual(p.mesos.map(m => [m.altres, m.puntuals, m.total]), [[20, 50, 70], [20, 0, 20]]);
   assert.equal(r.mitjana, 13);
   const buit = calcularDespeses({ railway: null, api: null, despeses: [], taxa: null, ara: new Date("2027-01-15T12:00:00Z") });
   assert.equal(buit.mesos.length, 1);

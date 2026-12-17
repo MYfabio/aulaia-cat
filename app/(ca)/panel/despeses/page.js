@@ -7,9 +7,11 @@ import "./despeses.css";
 export const metadata = { title: "Despeses", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-const FETS = { afegit: "Proveïdor afegit.", canviat: "Canvis desats.", esborrat: "Proveïdor esborrat." };
+const FETS = { afegit: "Despesa afegida.", canviat: "Canvis desats.", esborrat: "Despesa esborrada." };
+// Les puntuals tenen el seu apartat i el seu formulari.
+const { unic: _, ...REPETIDES } = PERIODES;
 const ERRORS = {
-  nom: "Escriu el nom del proveïdor (fins a 60 lletres).",
+  nom: "Escriu un nom (fins a 60 lletres).",
   descripcio: "La descripció és massa llarga (fins a 160 lletres).",
   import: "L'import no és vàlid. Escriu, per exemple, 20 o 20,50.",
   mes: "El mes no és vàlid. Escriu-lo com 2026-07.",
@@ -26,13 +28,27 @@ const nomMes = mes => new Date(mes + "-15T12:00:00Z").toLocaleDateString("ca-ES"
 const desDe = mes => { const n = nomMes(mes); return /^[ao]/.test(n) ? `d'${n}` : `de ${n}`; };
 const dia = iso => new Date(iso).toLocaleDateString("ca-ES", { day: "numeric", month: "long", timeZone: "Europe/Madrid" });
 
+function FormulariPuntual({ d, avui }) {
+  return (
+    <form method="POST" action="/api/panel/despeses" className="desp-form">
+      {d && <input type="hidden" name="id" value={d.id} />}
+      <input type="hidden" name="periode" value="unic" />
+      <label>Què és<input name="nom" required maxLength={60} defaultValue={d?.nom} placeholder="Ulleres de realitat virtual" /></label>
+      <label>Import en euros<input name="import" required inputMode="decimal" maxLength={12} defaultValue={d ? num(d.import_centims / 100) : ""} placeholder="20" /></label>
+      <label>Mes que es va pagar<input name="des_de" type="month" required pattern="20[0-9]{2}-(0[1-9]|1[0-2])" placeholder="2026-07" defaultValue={d?.des_de ?? avui} /></label>
+      <label className="ample">Descripció breu<input name="descripcio" maxLength={160} defaultValue={d?.descripcio} placeholder="Per a què serveix" /></label>
+      <button type="submit" name="accio" value="desar" className="btn btn-primary">{d ? "Desar els canvis" : "Afegir la despesa"}</button>
+    </form>
+  );
+}
+
 function Formulari({ d, primerMes }) {
   return (
     <form method="POST" action="/api/panel/despeses" className="desp-form">
       {d && <input type="hidden" name="id" value={d.id} />}
       <label>Proveïdor<input name="nom" required maxLength={60} defaultValue={d?.nom} placeholder="Resend" /></label>
       <label>Import en euros<input name="import" required inputMode="decimal" maxLength={12} defaultValue={d ? num(d.import_centims / 100) : ""} placeholder="20" /></label>
-      <label>Es paga<select name="periode" defaultValue={d?.periode ?? "mes"}>{Object.entries(PERIODES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label>Es paga<select name="periode" defaultValue={d?.periode ?? "mes"}>{Object.entries(REPETIDES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
       <label className="ample">Descripció breu<input name="descripcio" maxLength={160} defaultValue={d?.descripcio} placeholder="Per a què serveix" /></label>
       <label>Primer mes<input name="des_de" type="month" required pattern="20[0-9]{2}-(0[1-9]|1[0-2])" placeholder="2026-07" defaultValue={d?.des_de ?? primerMes} /></label>
       <label>Últim mes, si ja no es paga<input name="fins_a" type="month" pattern="20[0-9]{2}-(0[1-9]|1[0-2])" placeholder="2026-12" defaultValue={d?.fins_a ?? ""} /></label>
@@ -42,19 +58,21 @@ function Formulari({ d, primerMes }) {
 }
 
 function Proveidor({ d, avui }) {
-  const acabat = (d.fins_a && d.fins_a < avui) || (d.periode === "unic" && d.des_de < avui);
+  const puntual = d.periode === "unic";
+  const acabat = d.fins_a && d.fins_a < avui;
   return (
     <li className={acabat ? "is-acabat" : ""}>
       <div className="desp-prov">
-        <div><strong>{d.nom}</strong>{d.descripcio && <span>{d.descripcio}</span>}<span>{d.periode === "unic" ? nomMes(d.des_de) : `Des ${desDe(d.des_de)}${d.fins_a ? `, fins a ${nomMes(d.fins_a)}` : ""}`}</span></div>
-        <p><b>{eur(d.import_centims / 100)}</b> {PERIODES[d.periode]}</p>
+        <div><strong>{d.nom}</strong>{d.descripcio && <span>{d.descripcio}</span>}<span>{puntual ? nomMes(d.des_de) : `Des ${desDe(d.des_de)}${d.fins_a ? `, fins a ${nomMes(d.fins_a)}` : ""}`}</span></div>
+        <p><b>{eur(d.import_centims / 100)}</b> {puntual ? "" : PERIODES[d.periode]}</p>
       </div>
       <details>
         <summary>Canviar o esborrar</summary>
-        <Formulari d={d} />
+        {puntual ? <FormulariPuntual d={d} /> : <Formulari d={d} />}
         <form method="POST" action="/api/panel/despeses" className="alta-esborrar">
           <input type="hidden" name="id" value={d.id} />
-          <p className="panel-hint">Si ja no el pagues, posa-hi l'últim mes: el que ja has gastat segueix comptant. Esborra'l només si t'has equivocat.</p>
+          <input type="hidden" name="periode" value={d.periode} />
+          <p className="panel-hint">{puntual ? "Esborra-la només si t'has equivocat." : "Si ja no el pagues, posa-hi l'últim mes: el que ja has gastat segueix comptant. Esborra'l només si t'has equivocat."}</p>
           <label className="panel-hint"><input type="checkbox" name="segur" value="si" required /> Sí, esborra {d.nom} i tot el que ha sumat</label>{" "}
           <button type="submit" name="accio" value="esborrar">Esborrar</button>
         </form>
@@ -85,6 +103,8 @@ export default async function DespesesPage({ searchParams }) {
   const c = calcularDespeses({ railway: factures?.perMes ?? null, api, despeses, taxa: canvi?.eurPerUsd ?? null });
   const error = Object.hasOwn(ERRORS, sp?.error ?? "") ? ERRORS[sp.error] : null;
   const fet = Object.hasOwn(FETS, sp?.fet ?? "") ? FETS[sp.fet] : null;
+  const fixes = despeses.filter(d => d.periode !== "unic");
+  const puntuals = despeses.filter(d => d.periode === "unic").sort((x, y) => y.des_de.localeCompare(x.des_de));
   const parcial = falta.length > 0 || c.mesos.some(m => m.incomplet);
 
   return (
@@ -97,6 +117,9 @@ export default async function DespesesPage({ searchParams }) {
           {c.mesos.filter(m => m.incomplet).map(m => <li key={m.mes}>Falta el cost de l'API d'Anthropic de {nomMes(m.mes)}.</li>)}
         </ul></div>
       )}
+
+      {error && <p className="panel-error" role="alert">{error}</p>}
+      {fet && <p className="desp-fet" role="status">{fet}</p>}
 
       <div className="panel-stats">
         <div className="pstat"><span className="pstat-n">{eur(c.aquestMes.total)}</span><span className="pstat-k">Aquest mes, fins ara</span></div>
@@ -128,14 +151,22 @@ export default async function DespesesPage({ searchParams }) {
       </section>
 
       <section className="panel-sec" id="proveidors">
-        <div className="panel-sec-head"><h2>Proveïdors apuntats a mà</h2></div>
-        {error && <p className="panel-error" role="alert">{error}</p>}
-        {fet && <p className="desp-fet" role="status">{fet}</p>}
-        {despeses.length ? <ul className="desp-llista">{despeses.map(d => <Proveidor key={d.id} d={d} avui={avui} />)}</ul>
+        <div className="panel-sec-head"><h2>Proveïdors que es paguen cada mes o cada any</h2></div>
+        {fixes.length ? <ul className="desp-llista">{fixes.map(d => <Proveidor key={d.id} d={d} avui={avui} />)}</ul>
           : <div className="panel-buit"><p><strong>Encara no hi ha cap proveïdor.</strong></p><p>Afegeix aquí el que pagues a part: subscripcions, dominis, serveis.</p></div>}
-        <details className="desp-afegir" open={!despeses.length || (error && !["segur", "trobat"].includes(sp.error)) ? true : undefined}>
+        <details className="desp-afegir" open={!fixes.length ? true : undefined}>
           <summary>Afegir un proveïdor</summary>
           <Formulari primerMes={primer} />
+        </details>
+      </section>
+
+      <section className="panel-sec" id="puntuals">
+        <div className="panel-sec-head"><h2>Despeses puntuals</h2></div>
+        {puntuals.length ? <ul className="desp-llista">{puntuals.map(d => <Proveidor key={d.id} d={d} avui={avui} />)}</ul>
+          : <p className="panel-nota desp-buit">El que es paga un sol cop: un aparell, un domini, una llicència. Compta només al mes que es va pagar.</p>}
+        <details className="desp-afegir">
+          <summary>Afegir una despesa puntual</summary>
+          <FormulariPuntual avui={avui} />
         </details>
       </section>
 

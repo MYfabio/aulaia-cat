@@ -12,7 +12,6 @@ export async function POST(request) {
   const tornar = (clau, valor) => {
     const url = new URL("/panel/despeses", baseUrlPublica(request));
     url.searchParams.set(clau, valor);
-    url.hash = "proveidors";
     return NextResponse.redirect(url, { status: 303 });
   };
 

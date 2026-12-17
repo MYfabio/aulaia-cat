@@ -1,9 +1,10 @@
 /* Colors de la gràfica comprovats (daltonisme i contrast) sobre el fons clar i el fosc del panell. */
-.pl-shell { --s-railway: #2a78d6; --s-api: #1baf7a; --s-altres: #eda100; }
-.pl-shell[data-theme="dark"] { --s-railway: #3987e5; --s-api: #199e70; --s-altres: #c98500; }
+.pl-shell { --s-railway: #2a78d6; --s-api: #1baf7a; --s-altres: #eda100; --s-puntuals: #8a4fd0; }
+.pl-shell[data-theme="dark"] { --s-railway: #3987e5; --s-api: #199e70; --s-altres: #c98500; --s-puntuals: #a06be0; }
 .desp-grafica .s-railway { fill: var(--s-railway); background: var(--s-railway); }
 .desp-grafica .s-api { fill: var(--s-api); background: var(--s-api); }
 .desp-grafica .s-altres { fill: var(--s-altres); background: var(--s-altres); }
+.desp-grafica .s-puntuals { fill: var(--s-puntuals); background: var(--s-puntuals); }
 .desp-grafica { margin: 1.25rem 0 1rem; padding: 1.1rem 1.1rem .6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
 .desp-grafica-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
 .desp-llegenda { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; color: var(--ink); }
