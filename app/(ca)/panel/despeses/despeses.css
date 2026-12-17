@@ -1,0 +1,42 @@
+/* Colors de la gràfica comprovats (daltonisme i contrast) sobre el fons clar i el fosc del panell. */
+.pl-shell { --s-railway: #2a78d6; --s-api: #1baf7a; --s-altres: #eda100; }
+.pl-shell[data-theme="dark"] { --s-railway: #3987e5; --s-api: #199e70; --s-altres: #c98500; }
+.desp-grafica .s-railway { fill: var(--s-railway); background: var(--s-railway); }
+.desp-grafica .s-api { fill: var(--s-api); background: var(--s-api); }
+.desp-grafica .s-altres { fill: var(--s-altres); background: var(--s-altres); }
+.desp-grafica { margin: 1.25rem 0 1rem; padding: 1.1rem 1.1rem .6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+.desp-grafica-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.desp-llegenda { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; color: var(--ink); }
+.desp-grafica i { display: inline-block; width: 11px; height: 11px; margin-right: .45rem; border-radius: 3px; vertical-align: -1px; }
+.desp-vista button { white-space: nowrap; }
+.desp-llenc { position: relative; overflow-x: auto; }
+.desp-llenc svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.desp-llenc text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.desp-llenc text.valor { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.desp-llenc .reixa { stroke: var(--rule-soft); } .desp-llenc .base { stroke: var(--muted); }
+.desp-llenc g { transition: opacity .15s; } .desp-llenc g.apagat { opacity: .45; }
+.desp-pista { position: absolute; top: 6px; min-width: 215px; padding: .7rem .85rem; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 18px rgba(8, 24, 44, .16); font-size: .85rem; pointer-events: none; }
+.desp-pista strong { display: block; margin-bottom: .35rem; }
+.desp-pista span { display: flex; align-items: center; line-height: 1.75; }
+.desp-pista b { margin-left: auto; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+.desp-pista .suma { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid var(--rule); }
+.desp-taula { overflow-x: auto; margin-top: .75rem; }
+.desp-taula table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.desp-taula th, .desp-taula td { padding: .6rem .7rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.desp-taula thead th { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.desp-taula th:first-child { text-align: left; font-weight: 500; } .desp-taula small { color: var(--muted); }
+.desp-fet { margin: .9rem 0; font-weight: 600; color: var(--ok); }
+.desp-llista { list-style: none; margin: 0; padding: 0; }
+.desp-llista > li { padding: .95rem 0; border-bottom: 1px solid var(--rule); }
+.desp-llista > li.is-acabat .desp-prov { opacity: .65; }
+.desp-prov { display: flex; justify-content: space-between; gap: 1rem; }
+.desp-prov strong, .desp-prov span { display: block; } .desp-prov span { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.desp-prov p { margin: 0; text-align: right; color: var(--muted); font-size: .88rem; } .desp-prov p b { display: block; font-size: 1.1rem; color: var(--ink); white-space: nowrap; }
+.desp-llista summary, .desp-afegir summary { display: inline-block; padding: .55rem 0; cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--deep); }
+.desp-afegir { margin-top: .75rem; }
+.desp-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .9rem; align-items: end; margin: .5rem 0 1rem; padding: 1.1rem; background: var(--surface-alt); border-radius: 10px; }
+.desp-form label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; color: var(--ink); }
+.desp-form .ample { grid-column: 1 / -1; }
+.desp-form input, .desp-form select { width: 100%; min-height: 44px; box-sizing: border-box; padding: .5rem .7rem; font: inherit; font-weight: 400; border: 1px solid var(--rule); border-radius: 6px; }
+.desp-form button { min-height: 44px; }
+.desp-peu { margin-top: 2.25rem; }

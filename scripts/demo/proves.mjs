@@ -17,6 +17,7 @@ import * as mesures from "../../lib/demo/mesures.mjs";
 import * as contractes from "../../lib/demo/contractes.mjs";
 import * as butlleti from "../../lib/demo/butlleti.mjs";
 import * as avisos from "../../lib/demo/avisos.mjs";
+import * as despeses from "../../lib/demo/despeses.mjs";
 import { resumirActivitat, horaDeReferencia, diaLocal, sumarDies } from "../../lib/activitat.mjs";
 import { veredictes, ESTATS } from "../../lib/fonaments.mjs";
 
@@ -92,6 +93,7 @@ function totaLaDemo() {
     activitat: mesures.llegirActivitat(finestra(), ARA),
     correus: mesures.getCorreus(cataleg, ARA),
     ia: mesures.getCostAnthropic(ARA),
+    despeses: [despeses.llistarDespeses(ARA), despeses.getFacturesRailway(ARA), despeses.getCostAnthropicMensual("2026-05", ARA)],
     fonaments: mesures.ultimesRevisionsFonaments(2, cataleg, ARA),
   };
 }
