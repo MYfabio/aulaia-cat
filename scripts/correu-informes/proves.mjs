@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { htmlPendents, htmlResumSetmanal, htmlVigilancia } from "../../lib/correu-informes.mjs";
+import { llegirDestinataris } from "../../lib/destinataris.mjs";
 import { MOTIUS } from "../../lib/resum-setmanal.mjs";
 import { ESTATS, MOTIUS_IA } from "../../lib/vigilancia.mjs";
 
@@ -30,6 +31,14 @@ const correcte = html => {
   }
   assert.ok(!/undefined|NaN|\[object/.test(html), "cap valor buit");
 };
+
+test("destinataris: un per línia, sense repetits, i les adreces dolentes es rebutgen", () => {
+  assert.deepEqual(llegirDestinataris(" A@b.cat\r\nc@d.org, a@b.cat ").correus, ["a@b.cat", "c@d.org"]);
+  assert.equal(llegirDestinataris("  ").error, "cap");
+  assert.equal(llegirDestinataris("a@b.cat no-es-correu").error, "adreca");
+  assert.equal(llegirDestinataris("a@b.cat<script>").error, "adreca");
+  assert.equal(llegirDestinataris(Array.from({ length: 6 }, (_, i) => `p${i}@b.cat`).join("\n")).error, "massa");
+});
 
 test("setmana tranquil·la", () => {
   const html = htmlResumSetmanal(buit, nom, { motius: MOTIUS });
